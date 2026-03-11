@@ -148,6 +148,26 @@ sf agent test results --job-id <jobId> -o my-org --json
 
 Reports are saved to `batch-test/report-YYYYMMDD-HHMM.md`.
 
+## Standard Operating Procedures
+
+Detailed SOPs live in the `sop/` directory. Brief summaries below:
+
+### 1. [Building Specs](sop/building-specs.md)
+
+Defines the agent identity, OOTB topic-to-action mapping, and smoke test procedure. Covers both topics: General CRM (9 actions) and Single Record Summary (4 actions). Includes a 2-test smoke test protocol with expected action chains and pass criteria.
+
+### 2. [Testing Specs](sop/testing-specs.md)
+
+End-to-end batch testing workflow using the Testing Center CLI (`sf agent test`). Covers: golden test cases CSV → YAML spec → deploy → run → retrieve results → generate MD/HTML reports. Includes a report template with 7 sections: executive summary, metrics, error analysis, deep triage, A/B comparison, uplift analysis, and appendix.
+
+### 3. [PDF to Knowledge Article](sop/pdf-to-knowledge-article.md)
+
+Process for converting PDF content into `Knowledge__kav` records searchable by `ABCT_AnswerWithKnowledge`. Steps: extract content → check duplicates → archive stale articles → create records → publish → verify via agent preview. 6 articles created so far from 2 source PDFs.
+
+### 4. [Observing Specs](sop/observing-specs.md)
+
+Pipeline to extract real agent session data from Salesforce Data Cloud's Session Trace Data Model (STDM). Uses the `AgentforceOptimizeService` Apex class to query the last 7 days of sessions. Outputs `batch-test/real-test-cases-YYYYMMDD-HHMM.csv` with 6 columns (sessionId, timestamp, utterance, actualTopic, actualActions, actualAgentResponse).
+
 ## Key Gotchas
 
 | Priority | ID | Issue |
