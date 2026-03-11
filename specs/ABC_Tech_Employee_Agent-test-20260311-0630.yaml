@@ -1,0 +1,55 @@
+name: ABC_Tech_Employee_Agent_Test_20260311_0630
+testSetName: ABC_Tech_Employee_Agent_Test_20260311_0630
+subjectType: AGENT
+subjectName: ABC_Tech_Employee_Agent
+testCases:
+  - utterance: "what's the warranty policy"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear."
+  - utterance: "how long the warranty is for the computer?"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech products include a 1-year limited warranty from the original date of purchase. Extended protection may be available for an additional $49 per product."
+  - utterance: "I find a lower price on another website, can I get a price match?"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Price match requests must generally be made before purchase or within 7 days of purchase, and exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing."
+  - utterance: "if my product breaks in 6 months, can I get it fixed for free?"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech's 1-year limited warranty covers defects in materials and workmanship under normal use from the original date of purchase. If the product defect is covered under warranty, repair or replacement may be available. The warranty does not cover accidental damage, misuse, or unauthorized repairs."
+  - utterance: "what is the price match policy"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Requests must generally be made before purchase or within 7 days of purchase. Exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing."
+  - utterance: "what is the warranty"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available for an additional $49 per product. The warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear."
+  - utterance: "what do we sell"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech offers Smart Home Devices, Networking Equipment, Productivity Accessories, and related products."
+  - utterance: "what's the return policy"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility."
+  - utterance: "where can I buy ABC-tech products"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "ABC-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners."
+  - utterance: "what is the support phone number"
+    expectedTopic: general_crm
+    expectedActions:
+      - answer_with_knowledge
+    expectedOutcome: "The support phone number for ABC-Tech is +1 (800) 555-0199."

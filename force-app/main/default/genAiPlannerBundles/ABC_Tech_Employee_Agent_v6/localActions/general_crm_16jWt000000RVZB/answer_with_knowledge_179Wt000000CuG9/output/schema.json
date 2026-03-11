@@ -1,0 +1,25 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "knowledgeSummary" : {
+      "title" : "Knowledge Summary",
+      "description" : "The answer generated from the knowledge base",
+      "maxLength" : 100000,
+      "lightning:type" : "lightning__richTextType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true,
+      "copilotAction:useHydratedPrompt" : true
+    },
+    "citationSources" : {
+      "title" : "Citation Sources",
+      "description" : "Citation sources for the knowledge answer",
+      "lightning:type" : "@apexClassType/AiCopilot__GenAiCitationInput",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

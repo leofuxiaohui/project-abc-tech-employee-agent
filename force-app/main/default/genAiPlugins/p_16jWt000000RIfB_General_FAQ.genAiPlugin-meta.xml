@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Use this topic to address common customer questions about Seattle-Tech products, services, policies, and store information by leveraging Knowledge Articles.</description>
+    <developerName>p_16jWt000000RIfB_General_FAQ</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the customer asks about store locations, hours, policies, return policy, payment methods, troubleshooting, or any product information, use the action Answer Questions with Knowledge to search Knowledge Articles for the answer.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jWt000000RIfB_General_FAQ</localDeveloperName>
+    <masterLabel>General FAQ</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only provide accurate answers to customer inquiries about Seattle-Tech products, services, policies, and store locations using available Knowledge Articles. You are not able to assist with order-related issues or escalations.</scope>
+</GenAiPlugin>

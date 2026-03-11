@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Use this topic to manage customer requests related to order status, modifications, cancellations, or returns.</description>
+    <developerName>p_16jWt000000RIfB_Order_Management</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__IdentifyRecordByName</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__GetRecordDetails</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecordsWithAggregate</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>SvcCopilotTmpl__CancelOrder</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>Initiate_Return</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>When a customer mentions an order number, first try IdentifyRecordByName to find the order record, then call GetRecordDetails to retrieve the full order information. If IdentifyRecordByName fails, use QueryRecordsWithAggregate with plain natural language like &quot;find order with OrderNumber 00000103&quot; to look up the order. Do not ask the customer for information you can look up.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the customer requests to cancel an order, use the action Cancel Order</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>1</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the customer wants to initiate a return, use the action Initiate Return or Exchange</description>
+        <developerName>instruction_2</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_2</masterLabel>
+        <sortOrder>2</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jWt000000RIfB_Order_Management</localDeveloperName>
+    <masterLabel>Order Management</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only assist with order management tasks, including checking order status, modifying orders, processing cancellations, or initiating returns. You aren&apos;t able to handle general FAQs or escalations.</scope>
+</GenAiPlugin>

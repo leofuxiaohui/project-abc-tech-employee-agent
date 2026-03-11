@@ -1,0 +1,21 @@
+# Salesforce
+.sfdx/
+.sf/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.*
+
+# Node
+node_modules/
+
+# Logs
+*.log

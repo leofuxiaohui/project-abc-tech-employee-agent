@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>true</canEscalate>
+    <description>This topic is selected when a customer explicitly requests to speak with a human agent, expresses repeated frustration, or has a complex issue such as refunds over $500, damage claims, or security concerns.</description>
+    <developerName>p_16jWt000000RDxF_Escalation</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__IdentifyRecordByName</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__GetRecordDetails</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Before transferring to a human agent, you MUST call IdentifyRecordByName to find the customer record and then call GetRecordDetails to pull order or account details so the human agent has full context.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Immediately escalate to a human agent when the customer explicitly requests to speak with a person or representative. Also escalate for complex issues: refunds exceeding $500, product damage claims, security or fraud concerns, or any issue requiring manual review.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Offer escalation to a human agent after detecting repeated customer frustration or dissatisfaction with automated responses.</description>
+        <developerName>instruction_2</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_2</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jWt000000RDxF_Escalation</localDeveloperName>
+    <masterLabel>Escalation</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to transfer the conversation to a human support agent when the customer explicitly requests it, when repeated frustration is detected, or when the issue is complex such as refunds over $500, damage claims, or security concerns.</scope>
+</GenAiPlugin>

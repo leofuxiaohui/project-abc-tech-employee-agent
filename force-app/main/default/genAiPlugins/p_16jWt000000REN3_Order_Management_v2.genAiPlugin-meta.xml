@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Customer needs help with order status, order details, order updates, or order cancellations.</description>
+    <developerName>p_16jWt000000REN3_Order_Management_v2</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__IdentifyRecordByName</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__GetRecordDetails</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__ExtractFieldsAndValuesFromUserInput</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__UpdateRecordFields</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecordsWithAggregate</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>When a customer mentions an order name or order number, you MUST call IdentifyRecordByName to find the order record. Then you MUST call GetRecordDetails to retrieve the full order information including status, items, and shipping details. Do not ask the customer for information you can look up.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Do not declare your intent. Do not say Let me look that up. Just call the action and present the results directly to the customer.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>For order updates, you MUST call ExtractFieldsAndValuesFromUserInput to capture the changes, then confirm with the customer before calling UpdateRecordFields. ExtractFieldsAndValuesFromUserInput must always be called prior to UpdateRecordFields.</description>
+        <developerName>instruction_2</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_2</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>When a customer wants to see multiple orders or order history, you MUST call QueryRecordsWithAggregate passing plain natural language English as input. Include the record ID in the input if available.</description>
+        <developerName>instruction_3</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_3</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>For order cancellations, always confirm with the customer before proceeding. Use GetRecordDetails to show the order details first so the customer can verify. Cancellations cannot be reversed once processed.</description>
+        <developerName>instruction_4</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_4</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>You should use actions as many times as necessary until you have all the data required to fulfill the customer request. You can perform extra calls if you think you can get additional relevant information.</description>
+        <developerName>instruction_5</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_5</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jWt000000REN3_Order_Management_v2</localDeveloperName>
+    <masterLabel>Order Management</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to help customers with order-related inquiries including checking order status, viewing order details, updating orders, and processing order cancellations.</scope>
+</GenAiPlugin>

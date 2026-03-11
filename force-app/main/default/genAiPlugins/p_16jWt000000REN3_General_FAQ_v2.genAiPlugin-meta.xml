@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>This topic is selected when a customer has questions about NovaTech Gear products, store policies (returns, shipping, warranty, price match), or account inquiries.</description>
+    <developerName>p_16jWt000000REN3_General_FAQ_v2</developerName>
+    <genAiFunctions>
+        <functionName>AnswerQuestionsWithKnowledge_179Wt000000CiRu</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Use the answer question knowledge</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jWt000000REN3_General_FAQ_v2</localDeveloperName>
+    <masterLabel>General FAQ v2</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to answer general questions about NovaTech Gear products, store policies including returns, shipping, warranty, and price match guarantees, and customer account inquiries.</scope>
+</GenAiPlugin>

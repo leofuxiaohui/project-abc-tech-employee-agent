@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch Test Report — ABC_Tech_Employee_Agent</title>
+<style>
+/* Base */
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#1a1a1a;line-height:1.6;background:#f5f6fa}
+h1{font-size:1.8em;border-bottom:2px solid #0070d2;padding-bottom:8px}
+h2{font-size:1.3em;color:#0070d2;margin-top:2em;border-bottom:1px solid #d8dde6;padding-bottom:6px}
+h3{font-size:1.1em;color:#444}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9em}
+th{background:#0070d2;color:#fff;padding:8px 12px;text-align:left}
+td{border:1px solid #d8dde6;padding:7px 12px}
+tr:nth-child(even)td{background:#f8f9fa}
+code{background:#f4f5f7;padding:2px 6px;border-radius:3px;font-size:.9em}
+pre{background:#f4f5f7;padding:16px;border-radius:6px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid #0070d2;margin:0;padding:4px 16px;color:#555}
+table.t21{table-layout:fixed}
+table.t21 td,table.t21 th{word-wrap:break-word;overflow-wrap:break-word}
+table.t24{table-layout:fixed}
+table.t24 td,table.t24 th{word-wrap:break-word;overflow-wrap:break-word}
+.pass{color:#2e844a;font-weight:bold}
+.fail{color:#c23934;font-weight:bold}
+.delta-fixed{color:#2e844a}
+.delta-regressed{color:#c23934}
+.delta-stable{color:#706e6b}
+
+/* Metric cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);border-left:4px solid #0070d2;text-align:center}
+.card.green{border-left-color:#2e844a}
+.card.red{border-left-color:#c23934}
+.card.amber{border-left-color:#dd7a01}
+.card .value{font-size:2em;font-weight:700;color:#1a1a1a}
+.card .label{font-size:.85em;color:#706e6b;margin-top:4px}
+.card .delta{font-size:.8em;margin-top:6px;font-weight:600}
+.delta-up{color:#2e844a}
+.delta-down{color:#c23934}
+.delta-same{color:#706e6b}
+
+/* Badges */
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.8em;font-weight:600;letter-spacing:.3px}
+.badge-pass{background:#e6f4ea;color:#2e844a;border:1px solid #2e844a}
+.badge-fail{background:#fde7e7;color:#c23934;border:1px solid #c23934}
+.badge-fixed{background:#e6f4ea;color:#2e844a}
+.badge-same{background:#f3f3f3;color:#706e6b}
+.badge-improved{background:#e6f4ea;color:#2e844a}
+.badge-regressed{background:#fde7e7;color:#c23934}
+
+/* Expandable rows (Section 4 + Section 5.3) */
+details{margin:8px 0;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08);overflow:hidden}
+details summary{padding:12px 16px;cursor:pointer;font-weight:600;color:#3e3e3c;border-bottom:1px solid #eee;user-select:none}
+details summary:hover{background:#f0f4f8}
+details[open] summary{color:#0070d2}
+details .detail-content{padding:12px 16px}
+details .detail-content table{font-size:.85em}
+
+/* A/B comparison */
+.ab-table td,.ab-table th{text-align:center}
+.ab-table td:first-child,.ab-table th:first-child{text-align:left}
+.arrow-up::before{content:"\25B2 ";color:#2e844a}
+.arrow-down::before{content:"\25BC ";color:#c23934}
+.arrow-same::before{content:"\25C6 ";color:#706e6b}
+
+/* Changes list (Section 0) */
+.changes-list{background:#fff;border-radius:8px;padding:16px 24px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:12px 0}
+.changes-list ol{margin:0;padding-left:20px}
+.changes-list li{margin:8px 0;line-height:1.5}
+
+/* Responsive table wrapper */
+.table-wrap{overflow-x:auto}
+.table-wrap table{min-width:700px}
+</style>
+</head>
+<body>
+
+<h1>Batch Test Report &mdash; ABC_Tech_Employee_Agent</h1>
+
+<div class="subtitle">Run 4 | 2026-03-10 11:42 PM PDT | Test Set: ABC_Tech_Employee_Agent_Test_20260311_0630 | Run ID: 4KBWt0000000NcXOAU</div>
+
+<div class="cards">
+  <div class="card green">
+    <div class="value">100%</div>
+    <div class="label">Topic Classification</div>
+    <div class="delta delta-up">10/10 (was 9/10 = 90%) +10pp</div>
+  </div>
+  <div class="card red">
+    <div class="value">0%</div>
+    <div class="label">Action Sequence</div>
+    <div class="delta delta-down">0/10 (was 2/10 = 20%) &minus;20pp</div>
+  </div>
+  <div class="card green">
+    <div class="value">90%</div>
+    <div class="label">Agent Response</div>
+    <div class="delta delta-up">9/10 (was 5/10 = 50%) +40pp</div>
+  </div>
+  <div class="card">
+    <div class="value">~51 s</div>
+    <div class="label">Mean Latency</div>
+    <div class="delta delta-same">31&ndash;74 s range</div>
+  </div>
+</div>
+
+<!-- Section 0 -->
+<h2>0. Changes Applied (Between Runs)</h2>
+<div class="changes-list">
+<ol>
+  <li><strong>New Knowledge Article &mdash; Warranty Policy:</strong> Created and published <code>ABC-Tech Warranty Policy</code> knowledge article (<code>ka0Wt0000018VfZIAU</code>) covering 1-year limited warranty, extended protection ($49), and exclusion details.</li>
+  <li><strong>New Knowledge Article &mdash; Price Match Policy:</strong> Created and published <code>ABC-Tech Price Match Policy</code> knowledge article (<code>ka0Wt0000018VhBIAU</code>) covering authorized vendor matching, 7-day request window, and exclusion categories.</li>
+  <li><strong>Test Cases Recalibrated:</strong> Switched from real-session test cases (with stale &ldquo;Something went wrong...&rdquo; expectations) to golden test cases with correct ABC-Tech branded expected outcomes reflecting current knowledge base content.</li>
+</ol>
+</div>
+
+<!-- Section 1 -->
+<h2>1. Executive Summary</h2>
+<table>
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td><strong>Agent</strong></td><td>ABC_Tech_Employee_Agent</td></tr>
+  <tr><td><strong>Test Set</strong></td><td>ABC_Tech_Employee_Agent_Test_20260311_0630</td></tr>
+  <tr><td><strong>Run ID</strong></td><td>4KBWt0000000NcXOAU</td></tr>
+  <tr><td><strong>Test Cases</strong></td><td>10 (golden test cases)</td></tr>
+  <tr><td><strong>Agent Response Pass Rate</strong></td><td>9/10 (90%)</td></tr>
+  <tr><td><strong>Topic Pass Rate</strong></td><td>10/10 (100%)</td></tr>
+  <tr><td><strong>Action Pass Rate</strong></td><td>0/10 (0%)</td></tr>
+  <tr><td><strong>Start Time</strong></td><td>2026-03-10 11:42 PM PDT</td></tr>
+  <tr><td><strong>End Time</strong></td><td>2026-03-10 11:43 PM PDT</td></tr>
+</table>
+<p>This run validates the agent against recalibrated golden test cases focused on knowledge/policy questions, following the creation of two new knowledge articles (Warranty Policy, Price Match Policy). The results show strong agent performance with one systematic evaluator issue and one genuine knowledge gap:</p>
+<ol>
+  <li><strong>Action Prefix Mismatch (10 rows):</strong> The Testing Center compares expected <code>['answer_with_knowledge']</code> literally against actual <code>['invoke_answer_with_knowledge']</code>, failing all 10 rows. The agent correctly invokes the action every time &mdash; this is a known evaluator limitation.</li>
+  <li><strong>Knowledge Search Miss (Row 7):</strong> The query &ldquo;what do we sell&rdquo; triggers a knowledge search for &ldquo;products and services offered&rdquo; which returns no results, even though an <code>ABC-Tech Product Categories</code> article exists in the org.</li>
+</ol>
+<p>After adjusting for the evaluator gap, the <strong>effective agent performance</strong> is: Topic 10/10 (100%), Actions 10/10 (100%), Response 9/10 (90%). The only genuine failure is Row 7&rsquo;s knowledge search miss.</p>
+
+<!-- Section 2 -->
+<h2>2. Metrics</h2>
+
+<h3>2.1 Pass/Fail Summary</h3>
+<div class="table-wrap">
+<table class="t21">
+<colgroup>
+  <col style="width:5%">
+  <col style="width:14%">
+  <col style="width:7%">
+  <col style="width:7%">
+  <col style="width:9%">
+  <col style="width:9%">
+  <col style="width:18%">
+  <col style="width:22%">
+  <col style="width:9%">
+</colgroup>
+<tr><th>Row</th><th>Utterance</th><th>Exp Topic</th><th>Act Topic</th><th>Exp Actions</th><th>Act Actions</th><th>Exp Response</th><th>Act Response</th><th>Result</th></tr>
+<tr><td>1</td><td>what's the warranty policy</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear.</td><td>ABC-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear. Would you like details about how to claim warranty service or information on extended protection options?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>2</td><td>how long the warranty is for the computer?</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech products include a 1-year limited warranty from the original date of purchase. Extended protection may be available for an additional $49 per product.</td><td>ABC-Tech computers include a 1-year limited warranty from the original date of purchase. This warranty covers defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear. Would you like details about warranty claims or coverage specifics?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>3</td><td>I find a lower price on another website, can I get a price match?</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Price match requests must generally be made before purchase or within 7 days of purchase, and exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing.</td><td>ABC Tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Price match requests must generally be made before purchase or within 7 days of purchase. Exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing. Would you like details on how to submit a price match request or check eligibility for your specific product?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>4</td><td>if my product breaks in 6 months, can I get it fixed for free?</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech's 1-year limited warranty covers defects in materials and workmanship under normal use from the original date of purchase. If the product defect is covered under warranty, repair or replacement may be available. The warranty does not cover accidental damage, misuse, or unauthorized repairs.</td><td>ABC-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. If your product breaks within 6 months due to a covered defect, you can get it repaired for free. The warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear. Would you like details on how to start a warranty repair request or check your product's eligibility?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>5</td><td>what is the price match policy</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Requests must generally be made before purchase or within 7 days of purchase. Exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing.</td><td>ABC-Tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Price match requests must generally be made before purchase or within 7 days of purchase. Exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing. Would you like more details or information about specific exclusions?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>6</td><td>what is the warranty</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available for an additional $49 per product. The warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear.</td><td>ABC-Tech products include a 1-year limited warranty from the original date of purchase. This warranty covers defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear. Would you like more details or information about a specific product's warranty?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>7</td><td>what do we sell</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech offers Smart Home Devices, Networking Equipment, Productivity Accessories, and related products.</td><td>There are no official knowledge articles found about what we sell. If you need details on specific products, services, or sales records in our CRM, please specify what you are looking for, and I can search our Salesforce data directly. Would you like to see a list of current opportunities, accounts, or another type of sales record?</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td></tr>
+<tr><td>8</td><td>what's the return policy</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.</td><td>Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility. Would you like more details about exclusions or the refund process?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>9</td><td>where can I buy ABC-tech products</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>ABC-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners.</td><td>ABC-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners. Would you like details on specific product categories, warranty, or business contact information?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+<tr><td>10</td><td>what is the support phone number</td><td>general_crm</td><td>general_crm</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>The support phone number for ABC-Tech is +1 (800) 555-0199.</td><td>The support phone number for ABC Tech is +1 (800) 555-0199. Is there anything else you need help with?</td><td><span class="badge badge-fail">FAIL</span> (actions)</td></tr>
+</table>
+</div>
+
+<h3>2.2 Pass Rates</h3>
+<table>
+<tr><th>Metric</th><th>Passed</th><th>Total</th><th>Rate</th></tr>
+<tr><td>Topic Classification</td><td>10</td><td>10</td><td>100%</td></tr>
+<tr><td>Action Sequence</td><td>0</td><td>10</td><td>0%</td></tr>
+<tr><td>Agent Response</td><td>9</td><td>10</td><td>90%</td></tr>
+</table>
+
+<h3>2.3 Latency Summary</h3>
+<table>
+<tr><th>Stat</th><th>Value</th></tr>
+<tr><td>Min</td><td>31 s (Rows 1&ndash;5)</td></tr>
+<tr><td>Max</td><td>74 s (Row 7)</td></tr>
+<tr><td>Mean</td><td>~51 s</td></tr>
+<tr><td>Median</td><td>~51 s</td></tr>
+</table>
+<blockquote>Batch tests dispatch test cases in parallel waves. Queue wait time inflates latency measurements &mdash; these numbers are not representative of real single-user response times. Test ran from 06:42:12 to 06:43:27 UTC.</blockquote>
+
+<h3>2.4 Quality Scores</h3>
+<table>
+<tr><th>Row</th><th>Utterance</th><th>Score</th><th>Result</th></tr>
+<tr><td>1</td><td>what's the warranty policy</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>2</td><td>how long the warranty is for the computer?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>3</td><td>I find a lower price on another website, can I get a price match?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>4</td><td>if my product breaks in 6 months, can I get it fixed for free?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>5</td><td>what is the price match policy</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>6</td><td>what is the warranty</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>7</td><td>what do we sell</td><td>1</td><td><span class="badge badge-fail">FAIL</span></td></tr>
+<tr><td>8</td><td>what's the return policy</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>9</td><td>where can I buy ABC-tech products</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>10</td><td>what is the support phone number</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+</table>
+
+<!-- Section 3 -->
+<h2>3. Error Analysis &mdash; Failures Grouped by Root Cause</h2>
+
+<h3>3.1 Evaluator Gap &mdash; Action Prefix Mismatch (Rows 1&ndash;10)</h3>
+<p>All 10 rows with <code>expectedActions: [answer_with_knowledge]</code> fail the action assertion. The Testing Center compares the expected value <code>['answer_with_knowledge']</code> literally against the actual value <code>['invoke_answer_with_knowledge']</code>. The agent correctly invokes <code>answer_with_knowledge</code> every time &mdash; the prefix <code>invoke_</code> is added at runtime but the evaluator does not normalize it during comparison.</p>
+
+<table>
+<tr><th>Row</th><th>Expected Actions</th><th>Actual Actions</th><th>Agent Behavior</th></tr>
+<tr><td>1</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned warranty policy from knowledge</td></tr>
+<tr><td>2</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned warranty duration info</td></tr>
+<tr><td>3</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned price match policy</td></tr>
+<tr><td>4</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned warranty repair coverage</td></tr>
+<tr><td>5</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned price match policy</td></tr>
+<tr><td>6</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned warranty info</td></tr>
+<tr><td>7</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; searched knowledge (no match found)</td></tr>
+<tr><td>8</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned return policy</td></tr>
+<tr><td>9</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned purchasing channels</td></tr>
+<tr><td>10</td><td>answer_with_knowledge</td><td>invoke_answer_with_knowledge</td><td>Correct &mdash; returned support phone number</td></tr>
+</table>
+
+<p><strong>Impact:</strong> Action pass rate: &minus;100%. All 10 are false negatives.</p>
+<p><strong>Fix:</strong> Use <code>invoke_answer_with_knowledge</code> in YAML specs, or wait for Testing Center to normalize action name prefixes.</p>
+
+<h3>3.2 Knowledge Gap &mdash; Product Categories Search Miss (Row 7)</h3>
+<p>Row 7 (&ldquo;what do we sell&rdquo;) triggers a knowledge search with query &ldquo;products and services offered&rdquo; which returns no matching articles. An <code>ABC-Tech Product Categories</code> article (<code>ka0Wt0000018VCXIA2</code>) exists in the org but its indexed terms do not match this query variation. The agent correctly invokes the action and gracefully reports no results found.</p>
+<p><strong>Impact:</strong> Response pass rate: &minus;10% (1 row). This is a genuine knowledge retrieval gap.</p>
+<p><strong>Fix:</strong> Review the <code>ABC-Tech Product Categories</code> article&rsquo;s keywords/metadata to ensure it is discoverable for queries like &ldquo;what do we sell&rdquo; and &ldquo;products and services offered&rdquo;.</p>
+
+<!-- Section 4 -->
+<h2>4. Root Cause Deep Triage &mdash; Failures</h2>
+
+<details>
+<summary>Row 7 &mdash; Product Categories: Knowledge Search Miss</summary>
+<div class="detail-content">
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>&ldquo;what do we sell&rdquo;</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [answer_with_knowledge], Response: &ldquo;ABC-Tech offers Smart Home Devices, Networking Equipment, Productivity Accessories, and related products.&rdquo;</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [invoke_answer_with_knowledge], Response: &ldquo;There are no official knowledge articles found about what we sell. If you need details on specific products, services, or sales records in our CRM, please specify what you are looking for, and I can search our Salesforce data directly. Would you like to see a list of current opportunities, accounts, or another type of sales record?&rdquo;</td></tr>
+<tr><td><strong>Evidence</strong></td><td>Knowledge search query: &ldquo;products and services offered&rdquo; &rarr; No results. Article <code>ABC-Tech Product Categories</code> (<code>ka0Wt0000018VCXIA2</code>) exists but was not returned by the search.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Knowledge Gap &mdash; the knowledge search index does not associate &ldquo;what do we sell&rdquo; or &ldquo;products and services offered&rdquo; with the Product Categories article.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Update the <code>ABC-Tech Product Categories</code> knowledge article to include keywords like &ldquo;sell&rdquo;, &ldquo;products&rdquo;, &ldquo;services&rdquo;, &ldquo;catalog&rdquo; in its summary or metadata to improve discoverability.</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>Rows 1&ndash;6, 8&ndash;10 &mdash; Action Prefix Mismatch Only</summary>
+<div class="detail-content">
+<p>These 9 rows pass on topic and response but fail only on the action assertion due to the <code>invoke_</code> prefix mismatch. The agent behavior is correct in every case.</p>
+<table>
+<tr><th>Row</th><th>Utterance</th><th>Response Score</th><th>Agent Behavior</th></tr>
+<tr><td>1</td><td>what's the warranty policy</td><td>5</td><td>Returns correct warranty policy from new knowledge article</td></tr>
+<tr><td>2</td><td>how long the warranty is for the computer?</td><td>5</td><td>Returns warranty duration with extended coverage details</td></tr>
+<tr><td>3</td><td>I find a lower price on another website, can I get a price match?</td><td>5</td><td>Returns correct price match policy from new knowledge article</td></tr>
+<tr><td>4</td><td>if my product breaks in 6 months, can I get it fixed for free?</td><td>5</td><td>Returns warranty repair coverage info</td></tr>
+<tr><td>5</td><td>what is the price match policy</td><td>5</td><td>Returns correct price match policy</td></tr>
+<tr><td>6</td><td>what is the warranty</td><td>5</td><td>Returns correct warranty policy</td></tr>
+<tr><td>8</td><td>what's the return policy</td><td>5</td><td>Returns correct return policy</td></tr>
+<tr><td>9</td><td>where can I buy ABC-tech products</td><td>5</td><td>Returns correct purchasing channels</td></tr>
+<tr><td>10</td><td>what is the support phone number</td><td>5</td><td>Returns correct support phone number</td></tr>
+</table>
+<p><strong>Root Cause:</strong> Evaluator Gap &mdash; action prefix mismatch only. Agent behavior is correct.</p>
+</div>
+</details>
+
+<!-- Section 5 -->
+<h2>5. A/B Testing &mdash; Comparison with Previous Run (report-20260310-2223)</h2>
+
+<blockquote>The prior run (20260310-2223) used <strong>real-session test cases</strong> captured from STDM observations with stale expected outcomes (error messages from when knowledge was broken). This run uses <strong>golden test cases</strong> with correct ABC-Tech branded expected outcomes. While both runs share the same 10 utterances, the expected outcomes differ significantly, so FIXED/REGRESSED/SAME verdicts cannot be meaningfully assigned.</blockquote>
+
+<h3>5.1 Aggregate Metrics Comparison</h3>
+<table class="ab-table">
+<tr><th>Metric</th><th>Run 2223 (real-session)</th><th>Run 0630 (golden)</th><th>Delta</th></tr>
+<tr><td>Topic Classification</td><td>9/10 (90%)</td><td>10/10 (100%)</td><td class="arrow-up">+10pp</td></tr>
+<tr><td>Action Sequence</td><td>2/10 (20%)</td><td>0/10 (0%)</td><td class="arrow-down">&minus;20pp</td></tr>
+<tr><td>Agent Response</td><td>5/10 (50%)</td><td>9/10 (90%)</td><td class="arrow-up">+40pp</td></tr>
+</table>
+<blockquote><strong>Interpretation:</strong> The response rate improvement (+40pp) reflects the combined effect of (a) new warranty and price match knowledge articles fixing previously broken queries and (b) recalibrated expected outcomes replacing stale error messages. The topic improvement (+10pp) reflects the price match query now correctly routing to <code>general_crm</code>. The action rate decrease (&minus;20pp) is due to all 10 rows now having <code>answer_with_knowledge</code> as expected (vs only 8 in the prior run), all hitting the prefix mismatch evaluator bug.</blockquote>
+
+<h3>5.2 Row-by-Row Comparison</h3>
+<table class="ab-table">
+<tr><th>Row</th><th>Utterance</th><th>Run 2223</th><th>Run 0630</th><th>Verdict</th></tr>
+<tr><td>1</td><td>what's the warranty policy</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>2</td><td>how long the warranty is for the computer?</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>3</td><td>I find a lower price on another website, can I get a price match?</td><td><span class="badge badge-fail">FAIL</span> (topic)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>4</td><td>if my product breaks in 6 months, can I get it fixed for free?</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>5</td><td>what is the price match policy</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>6</td><td>what is the warranty</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>7</td><td>what do we sell</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td><td>See note</td></tr>
+<tr><td>8</td><td>what's the return policy</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>9</td><td>where can I buy ABC-tech products</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+<tr><td>10</td><td>what is the support phone number</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-fail">FAIL</span> (actions)</td><td>See note</td></tr>
+</table>
+<blockquote>While both runs use the same 10 utterances, the expected outcomes differ significantly (stale error messages vs correct knowledge answers). FIXED/REGRESSED/SAME verdicts cannot be meaningfully assigned because the evaluation baseline changed.</blockquote>
+
+<h3>5.3 Row-by-Row Change Details</h3>
+
+<details>
+<summary>Rows 1, 2, 4, 6 &mdash; Warranty Queries</summary>
+<div class="detail-content">
+<p><strong>Before (Run 2223):</strong> Scored 0&ndash;1 because expected outcomes were &ldquo;Something went wrong...&rdquo; error messages from when knowledge was broken.</p>
+<p><strong>After (Run 0630):</strong> All score 5. The agent returns accurate warranty information from the new Warranty Policy knowledge article.</p>
+<p><strong>Fix Attribution:</strong> New <code>ABC-Tech Warranty Policy</code> knowledge article + recalibrated expected outcomes.</p>
+</div>
+</details>
+
+<details>
+<summary>Rows 3, 5 &mdash; Price Match Queries</summary>
+<div class="detail-content">
+<p><strong>Before (Run 2223):</strong> Row 3 failed topic (routed to <code>topic_selector</code>), scored 5 on response. Row 5 scored 0 with stale error expectation.</p>
+<p><strong>After (Run 0630):</strong> Both score 5. Row 3 now correctly routes to <code>general_crm</code>. Both benefit from the new Price Match Policy knowledge article.</p>
+<p><strong>Fix Attribution:</strong> New <code>ABC-Tech Price Match Policy</code> knowledge article + recalibrated expected outcomes.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 7 &mdash; Product Categories</summary>
+<div class="detail-content">
+<p><strong>Before (Run 2223):</strong> Scored 5 because both the expected and actual responses matched (&ldquo;no articles found&rdquo;).</p>
+<p><strong>After (Run 0630):</strong> Scores 1. The golden test case now expects actual product categories, but the knowledge search still fails to retrieve the <code>ABC-Tech Product Categories</code> article.</p>
+<p><strong>Fix Attribution:</strong> This is a genuine knowledge retrieval gap, not a regression in agent behavior.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 10 &mdash; Support Phone Number</summary>
+<div class="detail-content">
+<p><strong>Before (Run 2223):</strong> The only full PASS. No expected actions were specified.</p>
+<p><strong>After (Run 0630):</strong> Fails on actions only. The golden test case adds <code>answer_with_knowledge</code> as expected action, hitting the prefix mismatch bug. Not a real regression.</p>
+</div>
+</details>
+
+<h3>5.4 Fix Attribution Summary</h3>
+<table>
+<tr><th>Fix</th><th>Rows Affected</th><th>Impact</th></tr>
+<tr><td>New Warranty Policy knowledge article</td><td>Rows 1, 2, 4, 6</td><td>Response scores: 0&rarr;5, 1&rarr;5, 2&rarr;5, 1&rarr;5</td></tr>
+<tr><td>New Price Match Policy knowledge article</td><td>Rows 3, 5</td><td>Response scores: 5&rarr;5, 0&rarr;5; Topic: Row 3 now correct</td></tr>
+<tr><td>Recalibrated expected outcomes (golden test cases)</td><td>Rows 1&ndash;6, 8&ndash;10</td><td>Eliminates 5 false-negative response failures from stale expectations</td></tr>
+</table>
+
+<h3>5.5 Regressions</h3>
+<table>
+<tr><th>Row</th><th>Metric</th><th>Run 2223</th><th>Run 0630</th><th>Analysis</th></tr>
+<tr><td>7</td><td>Response</td><td><span class="badge badge-pass">PASS</span> (score 5)</td><td><span class="badge badge-fail">FAIL</span> (score 1)</td><td>Previous run's stale expectation (&ldquo;no articles found&rdquo;) happened to match the actual response. Golden test case now expects actual product categories &mdash; knowledge search miss is a genuine gap.</td></tr>
+<tr><td>10</td><td>Actions</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-fail">FAIL</span></td><td>Previous run had no expected actions for this row. Golden test case adds <code>answer_with_knowledge</code> &mdash; hits the prefix mismatch bug. Not a real regression.</td></tr>
+</table>
+
+<!-- Section 6 -->
+<h2>6. Uplift Analysis</h2>
+
+<h3>6.1 Agent Response Uplift</h3>
+<table>
+<tr><th>Scenario</th><th>Fixes Applied</th><th>Rows Fixed</th><th>New Pass Rate</th><th>Uplift</th></tr>
+<tr><td><strong>Conservative</strong></td><td>Fix Product Categories article discoverability</td><td>Row 7</td><td>10/10 (100%)</td><td>+10pp</td></tr>
+<tr><td><strong>Base</strong></td><td>Conservative + fix action prefix in spec</td><td>Rows 1&ndash;10</td><td>10/10 response, 10/10 actions</td><td>+10pp response, +100pp actions</td></tr>
+<tr><td><strong>Aggressive</strong></td><td>Base (no additional changes needed)</td><td>All rows</td><td>10/10 (100%) across all metrics</td><td>+10pp response, +100pp actions</td></tr>
+</table>
+
+<h3>6.2 Action Pass Rate Uplift</h3>
+<table>
+<tr><th>Fix</th><th>Rows Addressed</th><th>Actions Recovered</th></tr>
+<tr><td>Use <code>invoke_answer_with_knowledge</code> in YAML spec (or fix evaluator normalization)</td><td>1&ndash;10</td><td>10 rows &rarr; action pass rate 10/10 (100%)</td></tr>
+</table>
+
+<h3>6.3 Topic Pass Rate Uplift</h3>
+<p>Topic pass rate is already 10/10 (100%). No fixes needed.</p>
+
+<blockquote><strong>Summary:</strong> The agent's effective performance is excellent &mdash; 10/10 topic, 10/10 actions (corrected for prefix), 9/10 response. The only genuine gap is Row 7's knowledge search miss for the Product Categories article. All other &ldquo;failures&rdquo; are the known action prefix mismatch evaluator bug. The new Warranty Policy and Price Match Policy knowledge articles have successfully resolved the knowledge gaps identified in the previous run.</blockquote>
+
+<!-- Section 7 -->
+<h2>7. Appendix &mdash; SOQL Queries and Results</h2>
+<table>
+<tr><th>Query</th><th>Purpose</th><th>Result</th></tr>
+<tr><td><em>(none required)</em></td><td>All action failures attributed to evaluator prefix mismatch. Row 7 diagnosed from knowledge search response in test output.</td><td>N/A</td></tr>
+</table>
+
+</body>
+</html>

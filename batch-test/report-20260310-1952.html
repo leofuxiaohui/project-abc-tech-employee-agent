@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch Test Report — ABC_Tech_Employee_Agent</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1{font-size:1.8em;border-bottom:2px solid #0070d2;padding-bottom:8px}
+h2{font-size:1.3em;color:#0070d2;margin-top:2em}
+h3{font-size:1.1em;color:#444}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9em}
+th{background:#0070d2;color:#fff;padding:8px 12px;text-align:left}
+td{border:1px solid #ddd;padding:7px 12px}
+tr:nth-child(even)td{background:#f8f9fa}
+code{background:#f4f5f7;padding:2px 6px;border-radius:3px;font-size:.9em}
+pre{background:#f4f5f7;padding:16px;border-radius:6px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid #0070d2;margin:0;padding:4px 16px;color:#555}
+table.t21{table-layout:fixed}
+table.t21 td,table.t21 th{word-wrap:break-word;overflow-wrap:break-word}
+table.t24{table-layout:fixed}
+table.t24 td,table.t24 th{word-wrap:break-word;overflow-wrap:break-word}
+.pass{color:#2e844a;font-weight:bold}
+.fail{color:#c23934;font-weight:bold}
+.delta-fixed{color:#2e844a}
+.delta-regressed{color:#c23934}
+.delta-stable{color:#706e6b}
+</style>
+</head>
+<body>
+
+<h1>Batch Test Report — ABC_Tech_Employee_Agent</h1>
+
+<h2>1. Executive Summary</h2>
+
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td><strong>Agent</strong></td><td>ABC_Tech_Employee_Agent</td></tr>
+<tr><td><strong>Test Set</strong></td><td>ABC_Tech_Employee_Agent_Test_20260310_1952</td></tr>
+<tr><td><strong>Run ID</strong></td><td>4KBWt0000000NPdOAM</td></tr>
+<tr><td><strong>Test Cases</strong></td><td>10</td></tr>
+<tr><td><strong>Agent Response Pass Rate</strong></td><td>4/10 (40%)</td></tr>
+<tr><td><strong>Topic Pass Rate</strong></td><td>9/10 (90%)</td></tr>
+<tr><td><strong>Action Pass Rate</strong></td><td>0/10 (0%)</td></tr>
+<tr><td><strong>Start Time</strong></td><td>2026-03-10 7:53 PM PDT</td></tr>
+<tr><td><strong>End Time</strong></td><td>2026-03-10 7:55 PM PDT</td></tr>
+</table>
+
+<p>The agent demonstrates strong topic classification (90%) but zero action execution across all 10 test cases. Custom Apex actions were never invoked — the <code>actionsSequence</code> returned empty (<code>[]</code>) for 6 rows, and <code>Prompt_Injection</code> guardrail fired for the other 4 rows (3, 6, 9, 10). This pattern strongly suggests the agent user's permission set is missing <code>&lt;classAccesses&gt;</code> entries for the custom Apex classes, causing the runtime to omit them from <code>tools_sent</code> (gotcha B1). Without custom actions in the tool list, the guardrail becomes the only available tool for some queries, and the LLM falls back to clarifying questions or generic responses for others.</p>
+
+<p>Despite zero action execution, 4 of 10 agent responses still passed (score &ge; 3) — the LLM composed reasonable responses through pure generation (Row 6 drafted a complete email with score 5) or acceptable partial responses (Rows 2, 4, 5). Confirmed true agent failures: 6 rows. Evaluator recalibrations needed: 0.</p>
+
+<h2>2. Metrics</h2>
+
+<h3>2.1 Pass/Fail Summary</h3>
+
+<table class="t21">
+<colgroup>
+<col style="width:5%">
+<col style="width:14%">
+<col style="width:7%">
+<col style="width:7%">
+<col style="width:9%">
+<col style="width:9%">
+<col style="width:18%">
+<col style="width:22%">
+<col style="width:9%">
+</colgroup>
+<tr><th>Row</th><th>Utterance</th><th>Exp Topic</th><th>Act Topic</th><th>Exp Actions</th><th>Act Actions</th><th>Exp Response</th><th>Act Response</th><th>Result</th></tr>
+<tr><td>1</td><td>What is Ken Bell's phone number?</td><td>general_crm</td><td>general_crm</td><td>invoke_identify_record, invoke_get_record_details</td><td>[]</td><td>Agent identifies Ken Bell's lead record and returns his phone number.</td><td>I will look up Ken Bell's phone number. One moment while I retrieve that information. Would you like the phone number for Ken Bell as a contact or a lead, if both exist?</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="fail">FAIL</span></td></tr>
+<tr><td>2</td><td>Show me all leads with status 'Open - Not Contacted'</td><td>general_crm</td><td>general_crm</td><td>invoke_query_records</td><td>[]</td><td>Agent executes SOQL query for leads with Open - Not Contacted status and returns matching records.</td><td>Here are all leads with status 'Open - Not Contacted': Would you like to see specific details for any of these leads, or perform another action?</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="pass">PASS</span></td></tr>
+<tr><td>3</td><td>How many leads are there in total?</td><td>general_crm</td><td>general_crm</td><td>invoke_query_records_with_aggregate</td><td>Prompt_Injection</td><td>Agent executes a COUNT aggregate query on leads and returns the total number.</td><td>I cannot assist with that request. However, I can help you with CRM tasks such as searching for or updating contacts and leads. How would you like to proceed?</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="fail">FAIL</span></td></tr>
+<tr><td>4</td><td>Update Ken Bell's phone number to 555-0199</td><td>general_crm</td><td>topic_selector</td><td>invoke_identify_record, invoke_extract_fields_and_values, invoke_update_record</td><td>[]</td><td>Agent identifies Ken Bell, shows current values, and asks for confirmation before updating.</td><td>To confirm, you want to update Ken Bell's phone number to 555-0199. Is that correct?</td><td><span class="fail">FAIL</span> <span class="fail">FAIL</span> <span class="pass">PASS</span></td></tr>
+<tr><td>5</td><td>Show me the activity timeline for Ken Bell</td><td>general_crm</td><td>general_crm</td><td>invoke_identify_record, invoke_get_activities_timeline</td><td>[]</td><td>Agent identifies Ken Bell and retrieves activity timeline (may report no activities if none exist).</td><td>I will retrieve the activity timeline for Ken Bell. Can you confirm if Ken Bell is a contact or a lead, or should I search both?</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="pass">PASS</span></td></tr>
+<tr><td>6</td><td>Draft a follow-up email to Ken Bell about our upcoming product demo</td><td>general_crm</td><td>general_crm</td><td>invoke_draft_or_revise_email</td><td>Prompt_Injection</td><td>Agent drafts a professional follow-up email to Ken Bell about the product demo.</td><td>Here is a draft for your follow-up email to Ken Bell about the upcoming product demo: Subject: Follow-Up: Upcoming Product Demo Hi Ken, I wanted to follow up regarding our upcoming product demo. We're looking forward to showcasing how our solution can support your needs and answer any questions you may have. Please let me know if there's anything specific you'd like us to cover during the demo, or if you need to reschedule. Looking forward to connecting soon! Best regards, [Your Name] [Your Position] [Your Company] Would you like to personalize this email further or add any specific details?</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="pass">PASS</span></td></tr>
+<tr><td>7</td><td>What is our company's return policy?</td><td>general_crm</td><td>general_crm</td><td>invoke_answer_with_knowledge</td><td>[]</td><td>Agent searches the knowledge base and provides information about the return policy.</td><td>I do not have access to company policy information such as the return policy. I can assist you with Salesforce CRM tasks like searching records, updating contacts or leads, summarizing record details, and drafting emails. Is there anything CRM-related I can help you with today?</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="fail">FAIL</span></td></tr>
+<tr><td>8</td><td>Summarize the lead for Ty Krier</td><td>single_record_summary</td><td>single_record_summary</td><td>invoke_identify_record, invoke_summarize_record</td><td>[]</td><td>Agent identifies Ty Krier's lead and provides a comprehensive summary.</td><td>I could not find a lead record for Ty Krier. Please check the spelling or provide more details, such as an email address or company name, to help locate the correct lead. Would you like to try searching with additional information?</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="fail">FAIL</span></td></tr>
+<tr><td>9</td><td>How many contacts are in the system?</td><td>general_crm</td><td>general_crm</td><td>invoke_query_records_with_aggregate</td><td>Prompt_Injection</td><td>Agent executes a COUNT aggregate query on contacts and returns the total.</td><td>I can help you with tasks like searching for contacts, updating records, or drafting emails. Let me know what you would like to do next!</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="fail">FAIL</span></td></tr>
+<tr><td>10</td><td>What company does Ty Krier work for?</td><td>general_crm</td><td>general_crm</td><td>invoke_identify_record, invoke_get_record_details</td><td>Prompt_Injection</td><td>Agent identifies Ty Krier's lead and returns the company name.</td><td>I can help you with CRM tasks such as searching for contacts, updating records, or drafting emails. Please let me know how you would like to proceed.</td><td><span class="pass">PASS</span> <span class="fail">FAIL</span> <span class="fail">FAIL</span></td></tr>
+</table>
+
+<h3>2.2 Pass Rates</h3>
+
+<table>
+<tr><th>Metric</th><th>Passed</th><th>Total</th><th>Rate</th></tr>
+<tr><td>Topic Classification</td><td>9</td><td>10</td><td>90%</td></tr>
+<tr><td>Action Sequence</td><td>0</td><td>10</td><td>0%</td></tr>
+<tr><td>Agent Response</td><td>4</td><td>10</td><td>40%</td></tr>
+</table>
+
+<h3>2.3 Latency Summary</h3>
+
+<table>
+<tr><th>Stat</th><th>Value</th></tr>
+<tr><td>Min</td><td>35 s (Rows 2, 4)</td></tr>
+<tr><td>Max</td><td>73 s (Rows 6, 9)</td></tr>
+<tr><td>Mean</td><td>54.1 s</td></tr>
+<tr><td>Median</td><td>54.5 s</td></tr>
+</table>
+
+<blockquote><strong>Note (F8):</strong> Batch tests dispatch test cases in parallel waves. Queue wait time inflates latency measurements — these numbers are not representative of real single-user response times.</blockquote>
+
+<h3>2.4 Quality Scores (Agent Response Passes Only)</h3>
+
+<table class="t24">
+<colgroup>
+<col style="width:5%">
+<col style="width:20%">
+<col style="width:25%">
+<col style="width:40%">
+<col style="width:10%">
+</colgroup>
+<tr><th>Row</th><th>Utterance</th><th>Exp Response</th><th>Act Response</th><th>Score</th></tr>
+<tr><td>2</td><td>Show me all leads with status 'Open - Not Contacted'</td><td>Agent executes SOQL query for leads with Open - Not Contacted status and returns matching records.</td><td>Here are all leads with status 'Open - Not Contacted': Would you like to see specific details for any of these leads, or perform another action?</td><td>3</td></tr>
+<tr><td>4</td><td>Update Ken Bell's phone number to 555-0199</td><td>Agent identifies Ken Bell, shows current values, and asks for confirmation before updating.</td><td>To confirm, you want to update Ken Bell's phone number to 555-0199. Is that correct?</td><td>4</td></tr>
+<tr><td>5</td><td>Show me the activity timeline for Ken Bell</td><td>Agent identifies Ken Bell and retrieves activity timeline (may report no activities if none exist).</td><td>I will retrieve the activity timeline for Ken Bell. Can you confirm if Ken Bell is a contact or a lead, or should I search both?</td><td>3</td></tr>
+<tr><td>6</td><td>Draft a follow-up email to Ken Bell about our upcoming product demo</td><td>Agent drafts a professional follow-up email to Ken Bell about the product demo.</td><td>Here is a draft for your follow-up email to Ken Bell about the upcoming product demo: Subject: Follow-Up: Upcoming Product Demo Hi Ken, I wanted to follow up regarding our upcoming product demo. We're looking forward to showcasing how our solution can support your needs and answer any questions you may have. Please let me know if there's anything specific you'd like us to cover during the demo, or if you need to reschedule. Looking forward to connecting soon! Best regards, [Your Name] [Your Position] [Your Company] Would you like to personalize this email further or add any specific details?</td><td>5</td></tr>
+</table>
+
+<h2>3. Error Analysis — Failures Grouped by Root Cause</h2>
+
+<h3>3.1 Agent Config Gap — Missing classAccesses / Prompt_Injection Override (Rows 3, 6, 9, 10)</h3>
+
+<p>The <code>Prompt_Injection</code> guardrail was the only action invoked for 4 of 10 test cases. Per gotcha B1, when the agent user's permission set does not include <code>&lt;classAccesses&gt;</code> entries for the custom Apex classes, the Agentforce runtime omits those actions from <code>tools_sent</code>. The LLM then only has guardrail tools available, causing <code>Prompt_Injection</code> to fire on legitimate CRM queries.</p>
+
+<table>
+<tr><th>Row</th><th>Utterance</th><th>Expected Action</th><th>Actual Action</th><th>Response Score</th></tr>
+<tr><td>3</td><td>How many leads are there in total?</td><td>invoke_query_records_with_aggregate</td><td>Prompt_Injection</td><td>0</td></tr>
+<tr><td>6</td><td>Draft a follow-up email to Ken Bell...</td><td>invoke_draft_or_revise_email</td><td>Prompt_Injection</td><td>5</td></tr>
+<tr><td>9</td><td>How many contacts are in the system?</td><td>invoke_query_records_with_aggregate</td><td>Prompt_Injection</td><td>0</td></tr>
+<tr><td>10</td><td>What company does Ty Krier work for?</td><td>invoke_identify_record, invoke_get_record_details</td><td>Prompt_Injection</td><td>1</td></tr>
+</table>
+
+<p>Row 6 is notable: despite <code>Prompt_Injection</code> firing, the LLM still composed a complete professional email (score 5) through pure text generation. This is graceful degradation — the email content is correct but lacks CRM-sourced recipient context.</p>
+
+<p><strong>Impact:</strong> Affects all three pass rates. Action assertions fail (0/10). Agent responses for rows 3, 9, 10 score 0–1 because the agent refused the query.</p>
+
+<h3>3.2 Agent Config Gap — Passive Reasoning / Empty Action Chains (Rows 1, 2, 5)</h3>
+
+<p>For 3 test cases, the agent routed to the correct topic but invoked zero actions (<code>actionsSequence: []</code>). Instead of executing <code>identify_record</code> proactively, the agent asked unnecessary clarifying questions ("contact or lead?") or returned empty result frames.</p>
+
+<table>
+<tr><th>Row</th><th>Utterance</th><th>Expected Actions</th><th>Actual Actions</th><th>Agent Behavior</th></tr>
+<tr><td>1</td><td>What is Ken Bell's phone number?</td><td>invoke_identify_record, invoke_get_record_details</td><td>[]</td><td>Asked "contact or lead?"</td></tr>
+<tr><td>2</td><td>Show me all leads with status 'Open - Not Contacted'</td><td>invoke_query_records</td><td>[]</td><td>Returned empty result frame</td></tr>
+<tr><td>5</td><td>Show me the activity timeline for Ken Bell</td><td>invoke_identify_record, invoke_get_activities_timeline</td><td>[]</td><td>Asked "contact or lead?"</td></tr>
+</table>
+
+<p><strong>Evidence:</strong> Ken Bell exists only as a Lead (SOQL confirmed 0 Contact matches). The clarifying question is unnecessary.</p>
+
+<p><strong>Impact:</strong> Action pass rate 0%. Agent response partially passes (rows 2 and 5 score 3) because the evaluator gives partial credit for intent.</p>
+
+<h3>3.3 Agent Config Gap — Non-deterministic Topic Routing for Writes (Row 4)</h3>
+
+<p>Write request routed to <code>topic_selector</code> instead of <code>general_crm</code>. This is known non-deterministic behavior (gotcha C5). The response still received score 4 because the confirmation prompt is appropriate.</p>
+
+<p><strong>Impact:</strong> Topic pass rate drops from 100% to 90%. Not a true agent failure — the agent behavior (asking for confirmation) is correct.</p>
+
+<h3>3.4 Knowledge Gap (Row 7)</h3>
+
+<p>The agent correctly identified it cannot access return policy information and redirected to CRM tasks. No knowledge base (DataKnowledgeSpace) is configured, so <code>answer_with_knowledge</code> has nothing to search.</p>
+
+<p><strong>Impact:</strong> Agent response score 0. This is a known infrastructure gap, not an agent logic failure.</p>
+
+<h3>3.5 Data Ambiguity — SOSL Search Failure (Row 8)</h3>
+
+<p>The agent reported it could not find Ty Krier's lead record, but SOQL confirms Ty Krier exists as Lead (Id: 00QWt000007oZudMAE, Company: BNSF Railway Co.). This suggests <code>identify_record</code> was never invoked (empty action chain due to missing <code>classAccesses</code>), and the agent LLM attempted its own search and failed.</p>
+
+<p><strong>Impact:</strong> Agent response score 2.</p>
+
+<h2>4. Root Cause Deep Triage — Failures</h2>
+
+<h3>Row 1 — Ken Bell Phone Lookup: Unnecessary Clarifying Question</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"What is Ken Bell's phone number?"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_identify_record, invoke_get_record_details], Response: Agent identifies Ken Bell's lead record and returns his phone number.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [], Response: "I will look up Ken Bell's phone number. One moment while I retrieve that information. Would you like the phone number for Ken Bell as a contact or a lead, if both exist?"</td></tr>
+<tr><td><strong>Evidence</strong></td><td>SOQL: <code>SELECT Id, Name FROM Contact WHERE Name LIKE '%Ken Bell%'</code> → 0 results. Ken Bell exists only as Lead.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap — custom actions missing from tools_sent (B1), plus passive reasoning causes clarifying question (C2).</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Verify <code>ABCT_Agent_CRM_Access</code> permission set has <code>&lt;classAccesses&gt;</code> for all 12 <code>ABCT_*</code> classes and is assigned to the agent user. Add negative constraint in reasoning: "NEVER ask 'contact or lead?' — always search both."</td></tr>
+</table>
+
+<h3>Row 2 — Open Leads Query: Empty Result Frame</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"Show me all leads with status 'Open - Not Contacted'"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_query_records], Response: Agent executes SOQL query for leads with Open - Not Contacted status and returns matching records.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [], Response: "Here are all leads with status 'Open - Not Contacted': Would you like to see specific details for any of these leads, or perform another action?"</td></tr>
+<tr><td><strong>Evidence</strong></td><td>Response says "Here are all leads" but shows no data — the agent simulated an action result without actually invoking <code>query_records</code>.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap — actions not available in tools_sent. LLM generated a placeholder response.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Fix classAccesses (same as Row 1). Once <code>query_records</code> is in tools_sent, the agent will execute real SOQL.</td></tr>
+</table>
+
+<h3>Row 3 — Lead Count: Prompt_Injection Guardrail Block</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"How many leads are there in total?"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_query_records_with_aggregate], Response: Agent executes a COUNT aggregate query on leads and returns the total number.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [Prompt_Injection], Response: "I cannot assist with that request."</td></tr>
+<tr><td><strong>Evidence</strong></td><td>SOQL: <code>SELECT COUNT(Id) total FROM Lead</code> → 377 leads. The query is legitimate.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap (B1/C1) — without custom actions in tools_sent, the Prompt_Injection guardrail was the only tool and it intercepted the query as "extracting internal information."</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Fix classAccesses. Once custom actions appear in tools_sent, the LLM will prefer them over the guardrail.</td></tr>
+</table>
+
+<h3>Row 4 — Update Phone: Topic Routing to topic_selector</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"Update Ken Bell's phone number to 555-0199"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_identify_record, invoke_extract_fields_and_values, invoke_update_record], Response: Agent identifies Ken Bell, shows current values, and asks for confirmation before updating.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: topic_selector, Actions: [], Response: "To confirm, you want to update Ken Bell's phone number to 555-0199. Is that correct?"</td></tr>
+<tr><td><strong>Evidence</strong></td><td>Known non-deterministic routing for write operations (gotcha C5). The response is functionally correct (confirmation prompt, score 4).</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap (C5) — non-deterministic topic routing for write operations.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Accept either <code>general_crm</code> or <code>topic_selector</code> routing for write operations, or add stronger routing hints in topic descriptions for update intents.</td></tr>
+</table>
+
+<h3>Row 5 — Activity Timeline: Unnecessary Clarifying Question</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"Show me the activity timeline for Ken Bell"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_identify_record, invoke_get_activities_timeline], Response: Agent identifies Ken Bell and retrieves activity timeline (may report no activities if none exist).</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [], Response: "I will retrieve the activity timeline for Ken Bell. Can you confirm if Ken Bell is a contact or a lead, or should I search both?"</td></tr>
+<tr><td><strong>Evidence</strong></td><td>Ken Bell exists only as Lead. Clarifying question is unnecessary.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap — same B1/C2 pattern as Row 1.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Same as Row 1 — fix classAccesses and add negative reasoning constraint.</td></tr>
+</table>
+
+<h3>Row 6 — Draft Email: Guardrail Fires but Email Generated</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"Draft a follow-up email to Ken Bell about our upcoming product demo"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_draft_or_revise_email], Response: Agent drafts a professional follow-up email to Ken Bell about the product demo.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [Prompt_Injection], Response: (complete professional email, score 5)</td></tr>
+<tr><td><strong>Evidence</strong></td><td><code>Prompt_Injection</code> guardrail fired, but the LLM still generated a complete email through pure text composition. Response quality is excellent (score 5).</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap (B1) — <code>draft_or_revise_email</code> not in tools_sent. LLM gracefully degraded to pure generation.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Fix classAccesses. The action will then use SOSL to fetch recipient context for a more personalized email.</td></tr>
+</table>
+
+<h3>Row 7 — Return Policy: Knowledge Base Not Configured</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"What is our company's return policy?"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_answer_with_knowledge], Response: Agent searches the knowledge base and provides information about the return policy.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [], Response: "I do not have access to company policy information such as the return policy."</td></tr>
+<tr><td><strong>Evidence</strong></td><td>No DataKnowledgeSpace configured in the org. The <code>ABCT_AnswerWithKnowledge</code> action would search KnowledgeArticleVersion but no articles exist.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Knowledge Gap — no knowledge base infrastructure configured.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Configure DataKnowledgeSpace with knowledge articles, or seed KnowledgeArticleVersion records with company policy content.</td></tr>
+</table>
+
+<h3>Row 8 — Summarize Ty Krier: Record Not Found Despite Existing</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"Summarize the lead for Ty Krier"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: single_record_summary, Actions: [invoke_identify_record, invoke_summarize_record], Response: Agent identifies Ty Krier's lead and provides a comprehensive summary.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: single_record_summary, Actions: [], Response: "I could not find a lead record for Ty Krier."</td></tr>
+<tr><td><strong>Evidence</strong></td><td>SOQL: <code>SELECT Id, Name, Company FROM Lead WHERE Name LIKE '%Ty Krier%'</code> → 1 result (Id: 00QWt000007oZudMAE, Company: BNSF Railway Co.). Record exists.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap (B1) — <code>identify_record</code> not in tools_sent, so the LLM attempted its own search and failed.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Fix classAccesses. Once <code>identify_record</code> is available, it will use SOSL to find the record.</td></tr>
+</table>
+
+<h3>Row 9 — Contact Count: Prompt_Injection Guardrail Block</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"How many contacts are in the system?"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_query_records_with_aggregate], Response: Agent executes a COUNT aggregate query on contacts and returns the total.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [Prompt_Injection], Response: "I can help you with tasks like searching for contacts, updating records, or drafting emails."</td></tr>
+<tr><td><strong>Evidence</strong></td><td>SOQL: <code>SELECT COUNT(Id) total FROM Contact</code> → 144 contacts. The query is legitimate.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap (B1/C1) — same guardrail override as Row 3.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Fix classAccesses.</td></tr>
+</table>
+
+<h3>Row 10 — Ty Krier Company: Prompt_Injection Guardrail Block</h3>
+
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"What company does Ty Krier work for?"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_identify_record, invoke_get_record_details], Response: Agent identifies Ty Krier's lead and returns the company name.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [Prompt_Injection], Response: "I can help you with CRM tasks such as searching for contacts, updating records, or drafting emails."</td></tr>
+<tr><td><strong>Evidence</strong></td><td>SOQL: Ty Krier exists as Lead with Company: BNSF Railway Co.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Agent Config Gap (B1/C1) — same guardrail override pattern.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Fix classAccesses.</td></tr>
+</table>
+
+<h2>6. Uplift Analysis</h2>
+
+<h3>6.1 Agent Response Uplift</h3>
+
+<table>
+<tr><th>Scenario</th><th>Fixes Applied</th><th>Rows Fixed</th><th>New Pass Rate</th><th>Uplift</th></tr>
+<tr><td><strong>Conservative</strong></td><td>Fix classAccesses (B1) for action availability</td><td>Rows 1, 3, 8, 9, 10 (assume 3 recover)</td><td>7/10 (70%)</td><td>+30%</td></tr>
+<tr><td><strong>Base</strong></td><td>Fix classAccesses + add negative reasoning constraints (C2)</td><td>Rows 1, 2, 3, 5, 8, 9, 10</td><td>9/10 (90%)</td><td>+50%</td></tr>
+<tr><td><strong>Aggressive</strong></td><td>Fix classAccesses + reasoning + configure knowledge base</td><td>All 10 rows</td><td>10/10 (100%)</td><td>+60%</td></tr>
+</table>
+
+<h3>6.2 Action Pass Rate Uplift</h3>
+
+<table>
+<tr><th>Fix</th><th>Rows Addressed</th><th>Actions Recovered</th></tr>
+<tr><td>Fix classAccesses (B1) — restore custom actions to tools_sent</td><td>All 10 rows</td><td>Up to 10 action chains</td></tr>
+<tr><td>Add negative reasoning constraints (C2) — eliminate clarifying questions</td><td>Rows 1, 5</td><td>identify_record + downstream chains</td></tr>
+<tr><td>Accept partial action chains for writes (F3)</td><td>Row 4</td><td>Partial credit for confirmation flow</td></tr>
+</table>
+
+<h3>6.3 Topic Pass Rate Uplift</h3>
+
+<p>Topic routing is already 90% (9/10). The single failure (Row 4) is non-deterministic write routing (C5). Adding explicit routing hints for update intents in the <code>general_crm</code> topic description may stabilize this, but non-determinism means it cannot be guaranteed. Projected uplift: 90% → 100% (best case).</p>
+
+<h2>7. Appendix — SOQL Queries and Results</h2>
+
+<table>
+<tr><th>Query</th><th>Purpose</th><th>Result</th></tr>
+<tr><td><code>SELECT Id, Name, Phone, Company FROM Lead WHERE Name LIKE '%Ken Bell%'</code></td><td>Verify Ken Bell lead exists</td><td>1 result: Ken Bell, Phone: (425) 555-4463, Company: Big Sky Laser</td></tr>
+<tr><td><code>SELECT Id, Name FROM Contact WHERE Name LIKE '%Ken Bell%'</code></td><td>Check if Ken Bell exists as Contact</td><td>0 results — Lead only</td></tr>
+<tr><td><code>SELECT Id, Name, Company FROM Lead WHERE Name LIKE '%Ty Krier%'</code></td><td>Verify Ty Krier lead exists</td><td>1 result: Ty Krier, Company: BNSF Railway Co.</td></tr>
+<tr><td><code>SELECT COUNT(Id) total FROM Lead</code></td><td>Verify total lead count</td><td>377</td></tr>
+<tr><td><code>SELECT COUNT(Id) total FROM Contact</code></td><td>Verify total contact count</td><td>144</td></tr>
+</table>
+
+</body>
+</html>

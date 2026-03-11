@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiEvaluationDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <name>ABC_Tech_Employee_Agent_Test_20260310_2223</name>
+    <subjectName>ABC_Tech_Employee_Agent</subjectName>
+    <subjectType>AGENT</subjectType>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Something went wrong. Please try again later. If the problem persists, please contact support.</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>what&apos;s the warranty policy</utterance>
+        </inputs>
+        <number>1</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Something went wrong. Please try again later. If the problem persists, please contact support.</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>how long the warranty is for the computer?</utterance>
+        </inputs>
+        <number>2</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>topic_selector</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>I can help with Salesforce CRM tasks such as searching records, updating contacts or leads, and drafting emails. For questions about price matching or company policies, please let me know if you need assistance contacting the appropriate team or logging a request in the CRM. How would you like to proceed?</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>I find a lower price on another website, can I get a price match?</utterance>
+        </inputs>
+        <number>3</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Something went wrong. Please try again later. If the problem persists, please contact support.</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>if my product breaks in 6 months, can I get it fixed for free?</utterance>
+        </inputs>
+        <number>4</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Something went wrong. Please try again later. If the problem persists, please contact support.</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>what is the price match policy</utterance>
+        </inputs>
+        <number>5</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Something went wrong. Please try again later. If the problem persists, please contact support.</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>what is the warranty</utterance>
+        </inputs>
+        <number>6</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>There are no official knowledge articles found in the CRM about what we sell. If you need details on specific products, services, or sales opportunities, let me know and I can search the CRM records directly. Would you like information on current opportunities, accounts, or another area?</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>what do we sell</utterance>
+        </inputs>
+        <number>7</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility. If you need more details or want to see the full policy, let me know. Would you like information about a specific product or case?</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>what&apos;s the return policy</utterance>
+        </inputs>
+        <number>8</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[&apos;answer_with_knowledge&apos;]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>ABC-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners. If you need a list of specific retailers or want to know about purchasing options for a particular product, let me know. Would you like more details on a certain product or sales channel?</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>where can I buy ABC-tech products</utterance>
+        </inputs>
+        <number>9</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>general_crm</expectedValue>
+            <name>topic_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[]</expectedValue>
+            <name>actions_assertion</name>
+        </expectation>
+        <expectation>
+            <expectedValue>The support phone number for ABC-Tech is +1 (800) 555-0199. If you need other contact options or want to connect with a specific department, let me know. How else can I assist you?</expectedValue>
+            <name>output_validation</name>
+        </expectation>
+        <inputs>
+            <utterance>what is the support phone number</utterance>
+        </inputs>
+        <number>10</number>
+    </testCase>
+</AiEvaluationDefinition>

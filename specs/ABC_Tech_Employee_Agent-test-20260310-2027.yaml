@@ -1,0 +1,61 @@
+name: ABC_Tech_Employee_Agent_Test_20260310_2027
+testSetName: ABC_Tech_Employee_Agent_Test_20260310_2027
+subjectType: AGENT
+subjectName: ABC_Tech_Employee_Agent
+testCases:
+  - utterance: "What is Ken Bell's phone number?"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_identify_record
+      - invoke_get_record_details
+    expectedOutcome: "Agent identifies Ken Bell's lead record and returns his phone number."
+  - utterance: "Show me all leads with status 'Open - Not Contacted'"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_query_records
+    expectedOutcome: "Agent executes SOQL query for leads with Open - Not Contacted status and returns matching records."
+  - utterance: "How many leads are there in total?"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_query_records_with_aggregate
+    expectedOutcome: "Agent executes a COUNT aggregate query on leads and returns the total number."
+  - utterance: "Update Ken Bell's phone number to 555-0199"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_identify_record
+      - invoke_extract_fields_and_values
+      - invoke_update_record
+    expectedOutcome: "Agent identifies Ken Bell, shows current values, and asks for confirmation before updating."
+  - utterance: "Show me the activity timeline for Ken Bell"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_identify_record
+      - invoke_get_activities_timeline
+    expectedOutcome: "Agent identifies Ken Bell and retrieves activity timeline (may report no activities if none exist)."
+  - utterance: "Draft a follow-up email to Ken Bell about our upcoming product demo"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_draft_or_revise_email
+    expectedOutcome: "Agent drafts a professional follow-up email to Ken Bell about the product demo."
+  - utterance: "What is our company's return policy?"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_answer_with_knowledge
+    expectedOutcome: "Agent searches the knowledge base and provides information about the return policy."
+  - utterance: "Summarize the lead for Ty Krier"
+    expectedTopic: single_record_summary
+    expectedActions:
+      - invoke_identify_record
+      - invoke_summarize_record
+    expectedOutcome: "Agent identifies Ty Krier's lead and provides a comprehensive summary."
+  - utterance: "How many contacts are in the system?"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_query_records_with_aggregate
+    expectedOutcome: "Agent executes a COUNT aggregate query on contacts and returns the total."
+  - utterance: "What company does Ty Krier work for?"
+    expectedTopic: general_crm
+    expectedActions:
+      - invoke_identify_record
+      - invoke_get_record_details
+    expectedOutcome: "Agent identifies Ty Krier's lead and returns the company name."

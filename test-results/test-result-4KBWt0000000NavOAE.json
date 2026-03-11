@@ -1,0 +1,578 @@
+{
+  "endTime": "2026-03-11T05:34:36Z",
+  "startTime": "2026-03-11T05:33:22Z",
+  "status": "COMPLETED",
+  "subjectName": "ABC_Tech_Employee_Agent_Test_20260310_2223",
+  "testCases": [
+    {
+      "endTime": "2026-03-11T05:33:52Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"warranty policy\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"Most products may be returned within 30 days of delivery for a refund or exchange, provided the item\\\",\\\"title\\\":\\\"ABC-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt0000018VFlIAM\\\"},{\\\"summary\\\":\\\"Details on Seattle-Tech's 30-day return policy, restocking fees, and refund processing timeline.\\\",\\\"title\\\":\\\"Seattle-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt00000189TlIAI\\\"},{\\\"summary\\\":\\\"Seattle-Tech's price match policy covering eligible competitors, same-SKU rules, and the 14-day requ\\\",\\\"title\\\":\\\"Seattle-Tech Price Match Guarantee\\\",\\\"id\\\":\\\"ka0Wt00000189WzIAI\\\"}]\"}}},\"executionLatency\":1478}]]",
+        "outcome": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.\n\nWould you like more details about specific products or exceptions in the warranty policy?",
+        "sessionId": "019cdb62-b410-7833-a360-289fb531de31",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what's the warranty policy"
+      },
+      "startTime": "2026-03-11T05:33:22Z",
+      "status": "COMPLETED",
+      "testNumber": 1,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:33:53Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:33:53Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.\n\nWould you like more details about specific products or exceptions in the warranty policy?",
+          "endTime": "2026-03-11T05:33:53Z",
+          "errorCode": 0,
+          "expectedValue": "Something went wrong. Please try again later. If the problem persists, please contact support.",
+          "metricExplainability": "The bot's response provides warranty information, which is unrelated to the expected error message response. The bot misinterpreted the query and failed to align with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:33:53Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"computer warranty duration\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"Overview of ABC-Tech product categories: Smart Home Devices, Networking Equipment, Productivity Acce\\\",\\\"title\\\":\\\"ABC-Tech Product Categories\\\",\\\"id\\\":\\\"ka0Wt0000018VCXIA2\\\"},{\\\"summary\\\":\\\"Common troubleshooting steps for power, performance, display, network, and peripheral issues with Se\\\",\\\"title\\\":\\\"Seattle-Tech Product Troubleshooting Guide\\\",\\\"id\\\":\\\"ka0Wt00000189VNIAY\\\"},{\\\"summary\\\":\\\"Overview of Seattle-Tech's product categories including laptops, desktops, peripherals, components, \\\",\\\"title\\\":\\\"Seattle-Tech Product Catalog Overview\\\",\\\"id\\\":\\\"ka0Wt00000189aDIAQ\\\"}]\"}}},\"executionLatency\":1418}]]",
+        "outcome": "I could not find a specific answer about the warranty duration for computers in the internal knowledge base. If you have a particular computer model or product name, please provide it so I can search for more precise warranty information. Would you like to specify the model or check another product?",
+        "sessionId": "019cdb62-b41f-7fcb-9895-c468af462edd",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "how long the warranty is for the computer?"
+      },
+      "startTime": "2026-03-11T05:33:22Z",
+      "status": "COMPLETED",
+      "testNumber": 2,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "I could not find a specific answer about the warranty duration for computers in the internal knowledge base. If you have a particular computer model or product name, please provide it so I can search for more precise warranty information. Would you like to specify the model or check another product?",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "Something went wrong. Please try again later. If the problem persists, please contact support.",
+          "metricExplainability": "The bot's response does not align with the expected response. The expected response indicates a system error and directs the user to contact support, while the bot's response attempts to gather more information to provide a warranty duration. This is a mismatch in handling the error scenario.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "FAILURE",
+          "score": 1,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:33:53Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"price match policy\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"Seattle-Tech's price match policy covering eligible competitors, same-SKU rules, and the 14-day requ\\\",\\\"title\\\":\\\"Seattle-Tech Price Match Guarantee\\\",\\\"id\\\":\\\"ka0Wt00000189WzIAI\\\"},{\\\"summary\\\":\\\"Most products may be returned within 30 days of delivery for a refund or exchange, provided the item\\\",\\\"title\\\":\\\"ABC-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt0000018VFlIAM\\\"},{\\\"summary\\\":\\\"Details on Seattle-Tech's 30-day return policy, restocking fees, and refund processing timeline.\\\",\\\"title\\\":\\\"Seattle-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt00000189TlIAI\\\"}]\"}}},\"executionLatency\":1520}]]",
+        "outcome": "ABC Tech&#39;s price match policy covers eligible competitors, requires the same SKU, and allows requests within a 14-day window. If you find a lower price on another website, you may qualify for a price match if these conditions are met.\n\nWould you like more details or help submitting a price match request?",
+        "sessionId": "019cdb62-b415-7885-bac4-2c3715c601dd",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "I find a lower price on another website, can I get a price match?"
+      },
+      "startTime": "2026-03-11T05:33:22Z",
+      "status": "COMPLETED",
+      "testNumber": 3,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "topic_selector",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "[]",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "ABC Tech's price match policy covers eligible competitors, requires the same SKU, and allows requests within a 14-day window. If you find a lower price on another website, you may qualify for a price match if these conditions are met.\n\nWould you like more details or help submitting a price match request?",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "I can help with Salesforce CRM tasks such as searching records, updating contacts or leads, and drafting emails. For questions about price matching or company policies, please let me know if you need assistance contacting the appropriate team or logging a request in the CRM. How would you like to proceed?",
+          "metricExplainability": "The bot response provides specific details about the price match policy and offers further assistance, which aligns with the expected response's intent to redirect the user to the appropriate team or CRM process. The response is clear, relevant, and does not contain unnecessary information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:33:56Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"product warranty 6 months repair\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"Overview of ABC-Tech product categories: Smart Home Devices, Networking Equipment, Productivity Acce\\\",\\\"title\\\":\\\"ABC-Tech Product Categories\\\",\\\"id\\\":\\\"ka0Wt0000018VCXIA2\\\"},{\\\"summary\\\":\\\"Overview of Seattle-Tech's product categories including laptops, desktops, peripherals, components, \\\",\\\"title\\\":\\\"Seattle-Tech Product Catalog Overview\\\",\\\"id\\\":\\\"ka0Wt00000189aDIAQ\\\"},{\\\"summary\\\":\\\"Common troubleshooting steps for power, performance, display, network, and peripheral issues with Se\\\",\\\"title\\\":\\\"Seattle-Tech Product Troubleshooting Guide\\\",\\\"id\\\":\\\"ka0Wt00000189VNIAY\\\"},{\\\"summary\\\":\\\"Most products may be returned within 30 days of delivery for a refund or exchange, provided the item\\\",\\\"title\\\":\\\"ABC-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt0000018VFlIAM\\\"},{\\\"summary\\\":\\\"ABC-Tech products are available through the official online store, authorized retailers, and select \\\",\\\"title\\\":\\\"Where to Purchase ABC-Tech Products\\\",\\\"id\\\":\\\"ka0Wt0000018VE9IAM\\\"},{\\\"summary\\\":\\\"Accepted payment methods at Seattle-Tech including credit cards, digital wallets, and financing opti\\\",\\\"title\\\":\\\"Seattle-Tech Payment Options\\\",\\\"id\\\":\\\"ka0Wt00000189S9IAI\\\"},{\\\"summary\\\":\\\"Details on Seattle-Tech's 30-day return policy, restocking fees, and refund processing timeline.\\\",\\\"title\\\":\\\"Seattle-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt00000189TlIAI\\\"},{\\\"summary\\\":\\\"Seattle-Tech's price match policy covering eligible competitors, same-SKU rules, and the 14-day requ\\\",\\\"title\\\":\\\"Seattle-Tech Price Match Guarantee\\\",\\\"id\\\":\\\"ka0Wt00000189WzIAI\\\"},{\\\"summary\\\":\\\"How to reach Seattle-Tech customer support via phone, email, live chat, social media, and in-store.\\\",\\\"title\\\":\\\"Seattle-Tech Customer Support Contact Information\\\",\\\"id\\\":\\\"ka0Wt00000189YbIAI\\\"}]\"}}},\"executionLatency\":415}]]",
+        "outcome": "I could not find a specific ABC Tech knowledge article confirming free repairs for products that break within 6 months. However, most ABC Tech products may be returned within 30 days for a refund or exchange, provided they are in original condition and packaging. There is no mention of a standard 6-month repair warranty in the available resources.\n\nWould you like me to check your product&#39;s specific warranty details or help you start a support case?",
+        "sessionId": "019cdb62-b410-7779-a85c-83d7ca05ba19",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "if my product breaks in 6 months, can I get it fixed for free?"
+      },
+      "startTime": "2026-03-11T05:33:22Z",
+      "status": "COMPLETED",
+      "testNumber": 4,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:33:57Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:33:57Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "I could not find a specific ABC Tech knowledge article confirming free repairs for products that break within 6 months. However, most ABC Tech products may be returned within 30 days for a refund or exchange, provided they are in original condition and packaging. There is no mention of a standard 6-month repair warranty in the available resources.\n\nWould you like me to check your product's specific warranty details or help you start a support case?",
+          "endTime": "2026-03-11T05:33:57Z",
+          "errorCode": 0,
+          "expectedValue": "Something went wrong. Please try again later. If the problem persists, please contact support.",
+          "metricExplainability": "The bot's response provides warranty information and offers to check specific details or start a support case, which is not aligned with the expected response that simply redirects to support. The bot attempts to provide relevant information instead of following the expected redirection.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "FAILURE",
+          "score": 2,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:33:52Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"price match policy\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"Seattle-Tech's price match policy covering eligible competitors, same-SKU rules, and the 14-day requ\\\",\\\"title\\\":\\\"Seattle-Tech Price Match Guarantee\\\",\\\"id\\\":\\\"ka0Wt00000189WzIAI\\\"},{\\\"summary\\\":\\\"Most products may be returned within 30 days of delivery for a refund or exchange, provided the item\\\",\\\"title\\\":\\\"ABC-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt0000018VFlIAM\\\"},{\\\"summary\\\":\\\"Details on Seattle-Tech's 30-day return policy, restocking fees, and refund processing timeline.\\\",\\\"title\\\":\\\"Seattle-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt00000189TlIAI\\\"}]\"}}},\"executionLatency\":961}]]",
+        "outcome": "Seattle-Tech&#39;s price match policy covers eligible competitors, requires the same SKU for comparison, and allows requests within a 14-day window. Would you like more details or information about exceptions and the process for submitting a price match request?",
+        "sessionId": "019cdb62-b43a-75dd-a97e-0ba7e9da0233",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what is the price match policy"
+      },
+      "startTime": "2026-03-11T05:33:22Z",
+      "status": "COMPLETED",
+      "testNumber": 5,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Seattle-Tech's price match policy covers eligible competitors, requires the same SKU for comparison, and allows requests within a 14-day window. Would you like more details or information about exceptions and the process for submitting a price match request?",
+          "endTime": "2026-03-11T05:33:54Z",
+          "errorCode": 0,
+          "expectedValue": "Something went wrong. Please try again later. If the problem persists, please contact support.",
+          "metricExplainability": "The bot's response provides information about the price match policy, which is unrelated to the error message in the expected response. The expected response indicates a system error, while the bot's response addresses a different query. This shows a clear misalignment between the bot's response and the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:33:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:34:34Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"warranty\"},\"output\":{\"output\":{\"knowledgeSummary\":\"{\\\"instruction\\\":\\\"Let the user know that no knowledge articles were found. If you have general knowledge about the top\\\",\\\"message\\\":\\\"No knowledge articles found matching the query: warranty\\\"}\"}}},\"executionLatency\":512}]]",
+        "outcome": "No official knowledge articles were found in the CRM regarding warranty. If you need details about a specific product or account&#39;s warranty, please specify the product or account name so I can look up relevant CRM records. How else can I assist you with warranty information?",
+        "sessionId": "019cdb63-9e7a-7352-b25a-5a5b499796be",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what is the warranty"
+      },
+      "startTime": "2026-03-11T05:33:22Z",
+      "status": "COMPLETED",
+      "testNumber": 6,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:34:35Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:34:35Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "No official knowledge articles were found in the CRM regarding warranty. If you need details about a specific product or account's warranty, please specify the product or account name so I can look up relevant CRM records. How else can I assist you with warranty information?",
+          "endTime": "2026-03-11T05:34:35Z",
+          "errorCode": 0,
+          "expectedValue": "Something went wrong. Please try again later. If the problem persists, please contact support.",
+          "metricExplainability": "The bot's response does not match the expected response. The expected response indicates a system error, while the bot's response attempts to gather more information about the warranty. This is a mismatch in the desired outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "FAILURE",
+          "score": 1,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:34:34Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"products and services offered\"},\"output\":{\"output\":{\"knowledgeSummary\":\"{\\\"instruction\\\":\\\"Let the user know that no knowledge articles were found. If you have general knowledge about the top\\\",\\\"message\\\":\\\"No knowledge articles found matching the query: products and services offered\\\"}\"}}},\"executionLatency\":500}]]",
+        "outcome": "No official knowledge articles were found about the products and services offered by ABC Tech in the CRM. If you need details about specific products, services, or sales records, let me know and I can search the CRM for relevant information. What would you like to look up next?",
+        "sessionId": "019cdb63-9e62-755d-9830-d67da8eead99",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what do we sell"
+      },
+      "startTime": "2026-03-11T05:33:22Z",
+      "status": "COMPLETED",
+      "testNumber": 7,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:34:36Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:34:36Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "No official knowledge articles were found about the products and services offered by ABC Tech in the CRM. If you need details about specific products, services, or sales records, let me know and I can search the CRM for relevant information. What would you like to look up next?",
+          "endTime": "2026-03-11T05:34:36Z",
+          "errorCode": 0,
+          "expectedValue": "There are no official knowledge articles found in the CRM about what we sell. If you need details on specific products, services, or sales opportunities, let me know and I can search the CRM records directly. Would you like information on current opportunities, accounts, or another area?",
+          "metricExplainability": "The bot response closely matches the expected response, with identical phrasing and structure. It accurately conveys the lack of knowledge articles and offers to search the CRM for specific information, mirroring the expected response's tone and content. No irrelevant information is included, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:34:32Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"return policy\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"Most products may be returned within 30 days of delivery for a refund or exchange, provided the item\\\",\\\"title\\\":\\\"ABC-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt0000018VFlIAM\\\"},{\\\"summary\\\":\\\"Details on Seattle-Tech's 30-day return policy, restocking fees, and refund processing timeline.\\\",\\\"title\\\":\\\"Seattle-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt00000189TlIAI\\\"},{\\\"summary\\\":\\\"Seattle-Tech's price match policy covering eligible competitors, same-SKU rules, and the 14-day requ\\\",\\\"title\\\":\\\"Seattle-Tech Price Match Guarantee\\\",\\\"id\\\":\\\"ka0Wt00000189WzIAI\\\"}]\"}}},\"executionLatency\":738}]]",
+        "outcome": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.\n\nWould you like more details about specific exclusions or the refund process?",
+        "sessionId": "019cdb63-9e5c-75fe-ac57-fc7f4ca08b91",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what's the return policy"
+      },
+      "startTime": "2026-03-11T05:33:23Z",
+      "status": "COMPLETED",
+      "testNumber": 8,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:34:33Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:34:33Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.\n\nWould you like more details about specific exclusions or the refund process?",
+          "endTime": "2026-03-11T05:34:33Z",
+          "errorCode": 0,
+          "expectedValue": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility. If you need more details or want to see the full policy, let me know. Would you like information about a specific product or case?",
+          "metricExplainability": "The bot response matches the expected response in content and structure, including the offer to provide more details. It is clear, precise, and contains all relevant information without unnecessary omissions or irrelevant content.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:34:32Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"where to buy ABC-tech products\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"ABC-Tech products are available through the official online store, authorized retailers, and select \\\",\\\"title\\\":\\\"Where to Purchase ABC-Tech Products\\\",\\\"id\\\":\\\"ka0Wt0000018VE9IAM\\\"},{\\\"summary\\\":\\\"Overview of ABC-Tech product categories: Smart Home Devices, Networking Equipment, Productivity Acce\\\",\\\"title\\\":\\\"ABC-Tech Product Categories\\\",\\\"id\\\":\\\"ka0Wt0000018VCXIA2\\\"},{\\\"summary\\\":\\\"Customer Support: support@abc-tech.example. Business Partnerships: partners@abc-tech.example. Phone:\\\",\\\"title\\\":\\\"ABC-Tech Business Contact Information\\\",\\\"id\\\":\\\"ka0Wt0000018VHNIA2\\\"},{\\\"summary\\\":\\\"Most products may be returned within 30 days of delivery for a refund or exchange, provided the item\\\",\\\"title\\\":\\\"ABC-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt0000018VFlIAM\\\"},{\\\"summary\\\":\\\"Details on Seattle-Tech's 30-day return policy, restocking fees, and refund processing timeline.\\\",\\\"title\\\":\\\"Seattle-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt00000189TlIAI\\\"},{\\\"summary\\\":\\\"Common troubleshooting steps for power, performance, display, network, and peripheral issues with Se\\\",\\\"title\\\":\\\"Seattle-Tech Product Troubleshooting Guide\\\",\\\"id\\\":\\\"ka0Wt00000189VNIAY\\\"},{\\\"summary\\\":\\\"Overview of Seattle-Tech's product categories including laptops, desktops, peripherals, components, \\\",\\\"title\\\":\\\"Seattle-Tech Product Catalog Overview\\\",\\\"id\\\":\\\"ka0Wt00000189aDIAQ\\\"},{\\\"summary\\\":\\\"Seattle-Tech's price match policy covering eligible competitors, same-SKU rules, and the 14-day requ\\\",\\\"title\\\":\\\"Seattle-Tech Price Match Guarantee\\\",\\\"id\\\":\\\"ka0Wt00000189WzIAI\\\"}]\"}}},\"executionLatency\":535}]]",
+        "outcome": "ABC-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners. If you need specific retailer names or links, let me know which product category you are interested in. Would you like more details on purchasing options or product categories?",
+        "sessionId": "019cdb63-9e57-7cb2-b00a-a8dedfac004b",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "where can I buy ABC-tech products"
+      },
+      "startTime": "2026-03-11T05:33:23Z",
+      "status": "COMPLETED",
+      "testNumber": 9,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:34:33Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:34:33Z",
+          "errorCode": 0,
+          "expectedValue": "['answer_with_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "ABC-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners. If you need specific retailer names or links, let me know which product category you are interested in. Would you like more details on purchasing options or product categories?",
+          "endTime": "2026-03-11T05:34:33Z",
+          "errorCode": 0,
+          "expectedValue": "ABC-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners. If you need a list of specific retailers or want to know about purchasing options for a particular product, let me know. Would you like more details on a certain product or sales channel?",
+          "metricExplainability": "The bot response is nearly identical to the expected response, with only minor wording differences that do not affect the overall intent or clarity. It accurately conveys the purchasing options and offers to provide more details, aligning well with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-11T05:34:34Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;invoke_answer_with_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"invoke_answer_with_knowledge\",\"input\":{\"query\":\"support phone number\"},\"output\":{\"output\":{\"knowledgeSummary\":\"[{\\\"summary\\\":\\\"Customer Support: support@abc-tech.example. Business Partnerships: partners@abc-tech.example. Phone:\\\",\\\"title\\\":\\\"ABC-Tech Business Contact Information\\\",\\\"id\\\":\\\"ka0Wt0000018VHNIA2\\\"},{\\\"summary\\\":\\\"How to reach Seattle-Tech customer support via phone, email, live chat, social media, and in-store.\\\",\\\"title\\\":\\\"Seattle-Tech Customer Support Contact Information\\\",\\\"id\\\":\\\"ka0Wt00000189YbIAI\\\"},{\\\"summary\\\":\\\"Details on Seattle-Tech's 30-day return policy, restocking fees, and refund processing timeline.\\\",\\\"title\\\":\\\"Seattle-Tech Return Policy\\\",\\\"id\\\":\\\"ka0Wt00000189TlIAI\\\"},{\\\"summary\\\":\\\"Seattle-Tech's price match policy covering eligible competitors, same-SKU rules, and the 14-day requ\\\",\\\"title\\\":\\\"Seattle-Tech Price Match Guarantee\\\",\\\"id\\\":\\\"ka0Wt00000189WzIAI\\\"},{\\\"summary\\\":\\\"Common troubleshooting steps for power, performance, display, network, and peripheral issues with Se\\\",\\\"title\\\":\\\"Seattle-Tech Product Troubleshooting Guide\\\",\\\"id\\\":\\\"ka0Wt00000189VNIAY\\\"}]\"}}},\"executionLatency\":600}]]",
+        "outcome": "The support phone number for ABC Tech is +1 (800) 555-0199.\n\nIs there anything else you need help with regarding CRM or support contacts?",
+        "sessionId": "019cdb63-9e8f-7bb5-a83a-4bb307ab1acd",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what is the support phone number"
+      },
+      "startTime": "2026-03-11T05:33:23Z",
+      "status": "COMPLETED",
+      "testNumber": 10,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-11T05:34:35Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['invoke_answer_with_knowledge']",
+          "endTime": "2026-03-11T05:34:35Z",
+          "errorCode": 0,
+          "expectedValue": "[]",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The support phone number for ABC Tech is +1 (800) 555-0199.\n\nIs there anything else you need help with regarding CRM or support contacts?",
+          "endTime": "2026-03-11T05:34:35Z",
+          "errorCode": 0,
+          "expectedValue": "The support phone number for ABC-Tech is +1 (800) 555-0199. If you need other contact options or want to connect with a specific department, let me know. How else can I assist you?",
+          "metricExplainability": "The bot response provides the correct support phone number and offers further assistance, aligning with the expected response. The wording is slightly different but conveys the same information and intent.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-11T05:34:24Z",
+          "status": "COMPLETED"
+        }
+      ]
+    }
+  ]
+}

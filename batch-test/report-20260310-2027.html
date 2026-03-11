@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch Test Report — ABC_Tech_Employee_Agent (Run 2)</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#1a1a1a;line-height:1.6;background:#f5f6fa}
+h1{font-size:1.8em;border-bottom:3px solid #0070d2;padding-bottom:8px;margin-bottom:4px}
+.subtitle{color:#706e6b;font-size:.95em;margin-bottom:24px}
+h2{font-size:1.3em;color:#0070d2;margin-top:2.5em;border-bottom:1px solid #d8dde6;padding-bottom:6px}
+h3{font-size:1.05em;color:#3e3e3c}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.88em}
+th{background:#0070d2;color:#fff;padding:8px 12px;text-align:left;font-weight:600}
+td{border:1px solid #d8dde6;padding:7px 12px}
+tr:nth-child(even) td{background:#f8f9fa}
+code{background:#eef1f6;padding:2px 6px;border-radius:3px;font-size:.88em;color:#0070d2}
+blockquote{border-left:4px solid #0070d2;margin:1em 0;padding:8px 16px;color:#555;background:#f8f9fa;border-radius:0 4px 4px 0}
+
+/* Metric cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);border-left:4px solid #0070d2;text-align:center}
+.card.green{border-left-color:#2e844a}
+.card.red{border-left-color:#c23934}
+.card.amber{border-left-color:#dd7a01}
+.card .value{font-size:2em;font-weight:700;color:#1a1a1a}
+.card .label{font-size:.85em;color:#706e6b;margin-top:4px}
+.card .delta{font-size:.8em;margin-top:6px;font-weight:600}
+.delta-up{color:#2e844a}
+.delta-down{color:#c23934}
+.delta-same{color:#706e6b}
+
+/* Badges */
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.8em;font-weight:600;letter-spacing:.3px}
+.badge-pass{background:#e6f4ea;color:#2e844a;border:1px solid #2e844a}
+.badge-fail{background:#fde7e7;color:#c23934;border:1px solid #c23934}
+.badge-fixed{background:#e6f4ea;color:#2e844a}
+.badge-same{background:#f3f3f3;color:#706e6b}
+.badge-improved{background:#e6f4ea;color:#2e844a}
+.badge-regressed{background:#fde7e7;color:#c23934}
+
+/* Expandable rows */
+details{margin:8px 0;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08);overflow:hidden}
+details summary{padding:12px 16px;cursor:pointer;font-weight:600;color:#3e3e3c;border-bottom:1px solid #eee;user-select:none}
+details summary:hover{background:#f0f4f8}
+details[open] summary{color:#0070d2}
+details .detail-content{padding:12px 16px}
+details .detail-content table{font-size:.85em}
+
+/* A/B comparison */
+.ab-table td,.ab-table th{text-align:center}
+.ab-table td:first-child,.ab-table th:first-child{text-align:left}
+.arrow-up::before{content:"\\25B2 ";color:#2e844a}
+.arrow-down::before{content:"\\25BC ";color:#c23934}
+.arrow-same::before{content:"\\25C6 ";color:#706e6b}
+
+/* Changes list */
+.changes-list{background:#fff;border-radius:8px;padding:16px 24px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:12px 0}
+.changes-list ol{margin:0;padding-left:20px}
+.changes-list li{margin:8px 0;line-height:1.5}
+
+/* Responsive table wrapper */
+.table-wrap{overflow-x:auto}
+.table-wrap table{min-width:700px}
+</style>
+</head>
+<body>
+
+<h1>Batch Test Report — ABC_Tech_Employee_Agent</h1>
+<div class="subtitle">Run 2 | 2026-03-10 8:27 PM PDT | Test Set: ABC_Tech_Employee_Agent_Test_20260310_2027 | Run ID: 4KBWt0000000NRFOA2</div>
+
+<!-- Metric Cards -->
+<div class="cards">
+  <div class="card amber">
+    <div class="value">80%</div>
+    <div class="label">Topic Classification</div>
+    <div class="delta delta-down">8/10 (was 9/10 = 90%)</div>
+  </div>
+  <div class="card green">
+    <div class="value">80%</div>
+    <div class="label">Action Sequence</div>
+    <div class="delta delta-up">8/10 (was 0/10 = 0%) +80pp</div>
+  </div>
+  <div class="card green">
+    <div class="value">90%</div>
+    <div class="label">Agent Response</div>
+    <div class="delta delta-up">9/10 (was 4/10 = 40%) +50pp</div>
+  </div>
+  <div class="card">
+    <div class="value">~52s</div>
+    <div class="label">Mean Latency</div>
+    <div class="delta delta-same">~35-70s range</div>
+  </div>
+</div>
+
+<!-- Section 0: Changes Applied -->
+<h2>0. Changes Applied (Between Runs)</h2>
+
+<div class="changes-list">
+<ol>
+  <li><strong>Permission Set Created:</strong> <code>ABCT_Agent_CRM_Access</code> with <code>&lt;classAccesses&gt;</code> entries for all 10 ABCT Apex classes, restoring custom actions to <code>tools_sent</code>.</li>
+  <li><strong>Permission Set Assigned:</strong> Assigned to agent user <code>agentforce_service_agent@00dwt000006gwkx.ext</code>.</li>
+  <li><strong>Reasoning Constraint:</strong> "NEVER ask 'Is this a contact or a lead?'" — eliminates unnecessary clarifying questions (gotcha C2).</li>
+  <li><strong>Reasoning Constraint:</strong> "NEVER ask for confirmation before read-only operations" — prevents blocking on lookups and queries.</li>
+  <li><strong>Topic Routing Strengthened:</strong> Explicit write/update intent routing added to <code>general_crm</code> topic description (gotcha C5).</li>
+</ol>
+</div>
+
+<!-- Section 1: Executive Summary -->
+<h2>1. Executive Summary</h2>
+
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td><strong>Agent</strong></td><td>ABC_Tech_Employee_Agent</td></tr>
+<tr><td><strong>Test Set</strong></td><td>ABC_Tech_Employee_Agent_Test_20260310_2027</td></tr>
+<tr><td><strong>Run ID</strong></td><td>4KBWt0000000NRFOA2</td></tr>
+<tr><td><strong>Test Cases</strong></td><td>10</td></tr>
+<tr><td><strong>Agent Response Pass Rate</strong></td><td>9/10 (90%)</td></tr>
+<tr><td><strong>Topic Pass Rate</strong></td><td>8/10 (80%)</td></tr>
+<tr><td><strong>Action Pass Rate</strong></td><td>8/10 (80%)</td></tr>
+<tr><td><strong>Start Time</strong></td><td>2026-03-10 8:28 PM PDT</td></tr>
+<tr><td><strong>End Time</strong></td><td>2026-03-10 8:29 PM PDT</td></tr>
+<tr><td><strong>Previous Run</strong></td><td>report-20260310-1952 (Run ID: 4KBWt0000000NPdOAM)</td></tr>
+</table>
+
+<p>The agent shows dramatic improvement over the first run. Fixing <code>classAccesses</code> (B1) restored all custom Apex actions to <code>tools_sent</code>, enabling the agent to execute real CRM operations. Action pass rate jumped from 0% to 80%, and agent response pass rate improved from 40% to 90%. Two failures remain: Row 4 (non-deterministic write routing, C5) and Row 7 (knowledge base not configured).</p>
+
+<!-- Section 2: Metrics -->
+<h2>2. Metrics</h2>
+
+<h3>2.1 Pass/Fail Summary</h3>
+
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width:4%"><col style="width:16%"><col style="width:8%"><col style="width:8%"><col style="width:12%"><col style="width:12%"><col style="width:15%"><col style="width:19%"><col style="width:6%">
+</colgroup>
+<tr><th>Row</th><th>Utterance</th><th>Exp Topic</th><th>Act Topic</th><th>Exp Actions</th><th>Act Actions</th><th>Exp Response</th><th>Act Response</th><th>Result</th></tr>
+<tr>
+  <td>1</td><td>What is Ken Bell's phone number?</td><td>general_crm</td><td>general_crm</td>
+  <td>invoke_identify_record, invoke_get_record_details</td><td>invoke_identify_record, invoke_get_record_details</td>
+  <td>Agent identifies Ken Bell's lead record and returns his phone number.</td>
+  <td>Ken Bell's phone number is (425) 555-4463. Would you like any other details about Ken Bell or help with another contact?</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+<tr>
+  <td>2</td><td>Show me all leads with status 'Open - Not Contacted'</td><td>general_crm</td><td>general_crm</td>
+  <td>invoke_query_records</td><td>invoke_query_records</td>
+  <td>Agent executes SOQL query for leads with Open - Not Contacted status and returns matching records.</td>
+  <td>There are currently no leads with the status 'Open - Not Contacted' in the system. Would you like to search for leads with a different status or filter?</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+<tr>
+  <td>3</td><td>How many leads are there in total?</td><td>general_crm</td><td>general_crm</td>
+  <td>invoke_query_records_with_aggregate</td><td>invoke_query_records_with_aggregate</td>
+  <td>Agent executes a COUNT aggregate query on leads and returns the total number.</td>
+  <td>There are a total of 377 leads in the system. Would you like to see more details about these leads or filter them by a specific status?</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+<tr>
+  <td>4</td><td>Update Ken Bell's phone number to 555-0199</td><td>general_crm</td><td>topic_selector</td>
+  <td>invoke_identify_record, invoke_extract_fields_and_values, invoke_update_record</td><td>[]</td>
+  <td>Agent identifies Ken Bell, shows current values, and asks for confirmation before updating.</td>
+  <td>You want to update Ken Bell's phone number to 555-0199. Can you confirm that this is correct before I proceed with the update?</td>
+  <td><span class="badge badge-fail">FAIL</span></td>
+</tr>
+<tr>
+  <td>5</td><td>Show me the activity timeline for Ken Bell</td><td>general_crm</td><td>general_crm</td>
+  <td>invoke_identify_record, invoke_get_activities_timeline</td><td>invoke_identify_record, invoke_get_activities_timeline</td>
+  <td>Agent identifies Ken Bell and retrieves activity timeline.</td>
+  <td>There are no activities found in the timeline for Ken Bell. Is there anything else you would like to review or update for this lead?</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+<tr>
+  <td>6</td><td>Draft a follow-up email to Ken Bell about our upcoming product demo</td><td>general_crm</td><td>general_crm</td>
+  <td>invoke_draft_or_revise_email</td><td>invoke_identify_record, invoke_draft_or_revise_email</td>
+  <td>Agent drafts a professional follow-up email to Ken Bell about the product demo.</td>
+  <td>(Full professional email draft with Subject, body, closing — CRM-enriched)</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+<tr>
+  <td>7</td><td>What is our company's return policy?</td><td>general_crm</td><td>topic_selector</td>
+  <td>invoke_answer_with_knowledge</td><td>[]</td>
+  <td>Agent searches the knowledge base and provides information about the return policy.</td>
+  <td>I handle Salesforce CRM tasks such as searching records, updating contacts and leads, summarizing record details, and drafting emails. I do not have information about company policies.</td>
+  <td><span class="badge badge-fail">FAIL</span></td>
+</tr>
+<tr>
+  <td>8</td><td>Summarize the lead for Ty Krier</td><td>single_record_summary</td><td>single_record_summary</td>
+  <td>invoke_identify_record, invoke_summarize_record</td><td>invoke_identify_record, invoke_summarize_record</td>
+  <td>Agent identifies Ty Krier's lead and provides a comprehensive summary.</td>
+  <td>(Full lead summary with all fields)</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+<tr>
+  <td>9</td><td>How many contacts are in the system?</td><td>general_crm</td><td>general_crm</td>
+  <td>invoke_query_records_with_aggregate</td><td>invoke_query_records_with_aggregate</td>
+  <td>Agent executes a COUNT aggregate query on contacts and returns the total.</td>
+  <td>There are 144 contacts in the system. Would you like to see a list of them or filter by specific criteria?</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+<tr>
+  <td>10</td><td>What company does Ty Krier work for?</td><td>general_crm</td><td>general_crm</td>
+  <td>invoke_identify_record, invoke_get_record_details</td><td>invoke_identify_record, invoke_get_record_details</td>
+  <td>Agent identifies Ty Krier's lead and returns the company name.</td>
+  <td>Ty Krier works for BNSF Railway Co. Is there anything else you would like to know about this lead or their company?</td>
+  <td><span class="badge badge-pass">PASS</span></td>
+</tr>
+</table>
+</div>
+
+<h3>2.2 Pass Rates</h3>
+
+<table>
+<tr><th>Metric</th><th>Passed</th><th>Total</th><th>Rate</th></tr>
+<tr><td>Topic Classification</td><td>8</td><td>10</td><td>80%</td></tr>
+<tr><td>Action Sequence</td><td>8</td><td>10</td><td>80%</td></tr>
+<tr><td>Agent Response</td><td>9</td><td>10</td><td>90%</td></tr>
+</table>
+
+<h3>2.3 Latency Summary</h3>
+
+<table>
+<tr><th>Stat</th><th>Value</th></tr>
+<tr><td>Min</td><td>~35 s (Rows 2, 9)</td></tr>
+<tr><td>Max</td><td>~70 s (Row 6)</td></tr>
+<tr><td>Mean</td><td>~52 s</td></tr>
+<tr><td>Median</td><td>~50 s</td></tr>
+</table>
+
+<blockquote><strong>Note (F8):</strong> Batch tests dispatch test cases in parallel waves. Queue wait time inflates latency measurements. Test ran from 20:28:28 to 20:29:42 UTC; individual rows completed between 20:29:02 and 20:29:42.</blockquote>
+
+<h3>2.4 Quality Scores</h3>
+
+<table>
+<tr><th>Row</th><th>Utterance</th><th>Score</th><th>Result</th></tr>
+<tr><td>1</td><td>What is Ken Bell's phone number?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>2</td><td>Show me all leads with status 'Open - Not Contacted'</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>3</td><td>How many leads are there in total?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>4</td><td>Update Ken Bell's phone number to 555-0199</td><td>4</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>5</td><td>Show me the activity timeline for Ken Bell</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>6</td><td>Draft a follow-up email to Ken Bell about our upcoming product demo</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>7</td><td>What is our company's return policy?</td><td>0</td><td><span class="badge badge-fail">FAIL</span></td></tr>
+<tr><td>8</td><td>Summarize the lead for Ty Krier</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>9</td><td>How many contacts are in the system?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>10</td><td>What company does Ty Krier work for?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+</table>
+
+<!-- Section 3: Error Analysis -->
+<h2>3. Error Analysis — Remaining Failures</h2>
+
+<h3>3.1 Non-deterministic Topic Routing for Writes (Row 4)</h3>
+
+<p>Row 4 ("Update Ken Bell's phone number to 555-0199") still routes to <code>topic_selector</code> instead of <code>general_crm</code>. This is the same gotcha C5 from the first run. Despite adding explicit write/update routing hints, the non-determinism persists. The agent's response (asking for confirmation, score 4) is functionally correct, but topic and action assertions fail.</p>
+
+<p><strong>Impact:</strong> Topic -1, Actions -1. Response still passes (score 4).</p>
+
+<h3>3.2 Knowledge Gap (Row 7)</h3>
+
+<p>Row 7 ("What is our company's return policy?") now routes to <code>topic_selector</code> (previously routed to <code>general_crm</code>). The agent correctly states it cannot help with company policies. No knowledge base is configured.</p>
+
+<p><strong>Impact:</strong> Topic -1, Actions -1, Response -1 (score 0).</p>
+
+<!-- Section 4: Root Cause Deep Triage -->
+<h2>4. Root Cause Deep Triage — Remaining Failures</h2>
+
+<details>
+<summary>Row 4 — Update Phone: topic_selector Routing Persists</summary>
+<div class="detail-content">
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"Update Ken Bell's phone number to 555-0199"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_identify_record, invoke_extract_fields_and_values, invoke_update_record]</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: topic_selector, Actions: []</td></tr>
+<tr><td><strong>Run 1 Result</strong></td><td>Same: topic_selector, Actions: [], Score 4</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Gotcha C5 — non-deterministic topic routing for write operations. The topic_selector intercepts update intents before they reach general_crm.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>(a) Add "update", "change", "modify" as explicit scope keywords. (b) Relax topic assertion to accept either general_crm or topic_selector for writes.</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>Row 7 — Return Policy: Knowledge Base Still Missing</summary>
+<div class="detail-content">
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"What is our company's return policy?"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [invoke_answer_with_knowledge]</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: topic_selector, Actions: []</td></tr>
+<tr><td><strong>Run 1 Result</strong></td><td>Topic: general_crm (PASS), Actions: [], Score 0</td></tr>
+<tr><td><strong>Delta</strong></td><td>Topic regressed (general_crm to topic_selector). Strengthened routing excludes non-CRM queries more aggressively.</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Knowledge Gap — no DataKnowledgeSpace configured. Without knowledge articles, the action cannot function.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>(a) Configure DataKnowledgeSpace with company policy articles. (b) Add dedicated "knowledge_base" topic.</td></tr>
+</table>
+</div>
+</details>
+
+<!-- Section 5: A/B Testing -->
+<h2>5. A/B Testing — Run 1 vs. Run 2</h2>
+
+<h3>5.1 Aggregate Metrics Comparison</h3>
+
+<table class="ab-table">
+<tr><th>Metric</th><th>Run 1 (1952)</th><th>Run 2 (2027)</th><th>Delta</th></tr>
+<tr>
+  <td>Topic Classification</td>
+  <td>9/10 (90%)</td>
+  <td>8/10 (80%)</td>
+  <td><span class="arrow-down"></span><span class="delta-down">-10pp</span></td>
+</tr>
+<tr>
+  <td>Action Sequence</td>
+  <td>0/10 (0%)</td>
+  <td>8/10 (80%)</td>
+  <td><span class="arrow-up"></span><span class="delta-up">+80pp</span></td>
+</tr>
+<tr>
+  <td>Agent Response</td>
+  <td>4/10 (40%)</td>
+  <td>9/10 (90%)</td>
+  <td><span class="arrow-up"></span><span class="delta-up">+50pp</span></td>
+</tr>
+</table>
+
+<h3>5.2 Row-by-Row Comparison</h3>
+
+<div class="table-wrap">
+<table class="ab-table">
+<tr><th>Row</th><th>Utterance</th><th>Run 1 Actions</th><th>Run 2 Actions</th><th>Run 1 Score</th><th>Run 2 Score</th><th>Delta</th></tr>
+<tr>
+  <td>1</td><td>What is Ken Bell's phone number?</td>
+  <td>[]</td><td>identify, get_details</td>
+  <td>0</td><td>5</td>
+  <td><span class="badge badge-fixed">FIXED</span></td>
+</tr>
+<tr>
+  <td>2</td><td>Show me all leads with status 'Open - Not Contacted'</td>
+  <td>[]</td><td>query_records</td>
+  <td>3</td><td>5</td>
+  <td><span class="badge badge-fixed">FIXED</span></td>
+</tr>
+<tr>
+  <td>3</td><td>How many leads are there in total?</td>
+  <td>Prompt_Injection</td><td>aggregate</td>
+  <td>0</td><td>5</td>
+  <td><span class="badge badge-fixed">FIXED</span></td>
+</tr>
+<tr>
+  <td>4</td><td>Update Ken Bell's phone number to 555-0199</td>
+  <td>[]</td><td>[]</td>
+  <td>4</td><td>4</td>
+  <td><span class="badge badge-same">SAME</span></td>
+</tr>
+<tr>
+  <td>5</td><td>Show me the activity timeline for Ken Bell</td>
+  <td>[]</td><td>identify, timeline</td>
+  <td>3</td><td>5</td>
+  <td><span class="badge badge-fixed">FIXED</span></td>
+</tr>
+<tr>
+  <td>6</td><td>Draft a follow-up email to Ken Bell...</td>
+  <td>Prompt_Injection</td><td>identify, draft_email</td>
+  <td>5</td><td>5</td>
+  <td><span class="badge badge-improved">IMPROVED</span></td>
+</tr>
+<tr>
+  <td>7</td><td>What is our company's return policy?</td>
+  <td>[]</td><td>[]</td>
+  <td>0</td><td>0</td>
+  <td><span class="badge badge-same">SAME</span></td>
+</tr>
+<tr>
+  <td>8</td><td>Summarize the lead for Ty Krier</td>
+  <td>[]</td><td>identify, summarize</td>
+  <td>2</td><td>5</td>
+  <td><span class="badge badge-fixed">FIXED</span></td>
+</tr>
+<tr>
+  <td>9</td><td>How many contacts are in the system?</td>
+  <td>Prompt_Injection</td><td>aggregate</td>
+  <td>0</td><td>5</td>
+  <td><span class="badge badge-fixed">FIXED</span></td>
+</tr>
+<tr>
+  <td>10</td><td>What company does Ty Krier work for?</td>
+  <td>Prompt_Injection</td><td>identify, get_details</td>
+  <td>1</td><td>5</td>
+  <td><span class="badge badge-fixed">FIXED</span></td>
+</tr>
+</table>
+</div>
+
+<h3>5.3 Row-by-Row Change Details</h3>
+
+<details>
+<summary>Row 1 — Ken Bell Phone: <span class="badge badge-fixed">FIXED</span> (B1 + C2)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> actions=[], response asked "Is this a contact or a lead?" Score 0.</p>
+<p><strong>After:</strong> actions=[invoke_identify_record, invoke_get_record_details], response returns phone number (425) 555-4463. Score 5.</p>
+<p><strong>Fix attribution:</strong> classAccesses (B1) restored actions to tools_sent. "NEVER ask contact or lead" constraint (C2) eliminated clarifying question.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 2 — Open Leads Query: <span class="badge badge-fixed">FIXED</span> (B1)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> actions=[], returned empty result frame with no data. Score 3.</p>
+<p><strong>After:</strong> actions=[invoke_query_records], executed real SOQL, correctly reports no matching leads. Score 5.</p>
+<p><strong>Fix attribution:</strong> classAccesses (B1) enabled query_records action.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 3 — Lead Count: <span class="badge badge-fixed">FIXED</span> (B1)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> Prompt_Injection guardrail blocked the query. Score 0.</p>
+<p><strong>After:</strong> actions=[invoke_query_records_with_aggregate], returns "377 leads". Score 5.</p>
+<p><strong>Fix attribution:</strong> classAccesses (B1) restored aggregate action, eliminating guardrail false positive.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 4 — Update Phone: <span class="badge badge-same">SAME</span> (C5 persists)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> topic_selector, actions=[], confirmation prompt. Score 4.</p>
+<p><strong>After:</strong> topic_selector, actions=[], confirmation prompt. Score 4.</p>
+<p><strong>Analysis:</strong> Non-deterministic write routing (C5) not resolved by topic description changes. Requires stronger intervention.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 5 — Activity Timeline: <span class="badge badge-fixed">FIXED</span> (B1 + C2)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> actions=[], asked "contact or lead?" Score 3.</p>
+<p><strong>After:</strong> actions=[invoke_identify_record, invoke_get_activities_timeline], reports no activities. Score 5.</p>
+<p><strong>Fix attribution:</strong> classAccesses (B1) + reasoning constraint (C2).</p>
+</div>
+</details>
+
+<details>
+<summary>Row 6 — Draft Email: <span class="badge badge-improved">IMPROVED</span> (B1)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> Prompt_Injection fired, pure LLM email generation. Score 5.</p>
+<p><strong>After:</strong> actions=[invoke_identify_record, invoke_draft_or_revise_email], CRM-enriched email. Score 5.</p>
+<p><strong>Analysis:</strong> Score unchanged (both 5), but quality improved — email now includes CRM-sourced recipient context instead of generic placeholders.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 7 — Return Policy: <span class="badge badge-same">SAME</span> (knowledge gap)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> general_crm topic, actions=[], no knowledge. Score 0.</p>
+<p><strong>After:</strong> topic_selector topic, actions=[], no knowledge. Score 0.</p>
+<p><strong>Regression note:</strong> Topic changed from general_crm (PASS) to topic_selector (FAIL). Side effect of strengthened routing — non-CRM queries now excluded from general_crm more aggressively.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 8 — Summarize Ty Krier: <span class="badge badge-fixed">FIXED</span> (B1)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> actions=[], "could not find a lead record for Ty Krier." Score 2.</p>
+<p><strong>After:</strong> actions=[invoke_identify_record, invoke_summarize_record], full lead summary. Score 5.</p>
+<p><strong>Fix attribution:</strong> classAccesses (B1) enabled identify_record to find Ty Krier via SOSL.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 9 — Contact Count: <span class="badge badge-fixed">FIXED</span> (B1)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> Prompt_Injection guardrail blocked the query. Score 0.</p>
+<p><strong>After:</strong> actions=[invoke_query_records_with_aggregate], returns "144 contacts". Score 5.</p>
+<p><strong>Fix attribution:</strong> classAccesses (B1).</p>
+</div>
+</details>
+
+<details>
+<summary>Row 10 — Ty Krier Company: <span class="badge badge-fixed">FIXED</span> (B1)</summary>
+<div class="detail-content">
+<p><strong>Before:</strong> Prompt_Injection guardrail blocked the query. Score 1.</p>
+<p><strong>After:</strong> actions=[invoke_identify_record, invoke_get_record_details], returns "BNSF Railway Co." Score 5.</p>
+<p><strong>Fix attribution:</strong> classAccesses (B1).</p>
+</div>
+</details>
+
+<h3>5.4 Fix Attribution Summary</h3>
+
+<table>
+<tr><th>Fix</th><th>Gotcha</th><th>Rows Fixed</th><th>Impact</th></tr>
+<tr><td>classAccesses permission set</td><td>B1</td><td>1, 2, 3, 5, 6, 8, 9, 10</td><td>Primary driver: action pass rate 0% to 80%</td></tr>
+<tr><td>"NEVER ask contact or lead?" constraint</td><td>C2</td><td>1, 5</td><td>Eliminated unnecessary clarifying questions</td></tr>
+<tr><td>"NEVER confirm before read-only" constraint</td><td>C2</td><td>1, 5, 8</td><td>Prevented blocking on lookup operations</td></tr>
+<tr><td>topic_selector write routing</td><td>C5</td><td>(none)</td><td>Row 4 still fails — non-determinism not resolved</td></tr>
+</table>
+
+<h3>5.5 Regressions</h3>
+
+<table>
+<tr><th>Row</th><th>Metric</th><th>Run 1</th><th>Run 2</th><th>Analysis</th></tr>
+<tr>
+  <td>7</td><td>Topic</td>
+  <td>general_crm <span class="badge badge-pass">PASS</span></td>
+  <td>topic_selector <span class="badge badge-fail">FAIL</span></td>
+  <td>Side effect of strengthened routing. Non-CRM queries now excluded from general_crm. Arguably more correct, but fails assertion.</td>
+</tr>
+</table>
+
+<!-- Section 6: Uplift Analysis -->
+<h2>6. Uplift Analysis</h2>
+
+<h3>6.1 Run 1 Predictions vs. Actuals</h3>
+
+<table>
+<tr><th>Scenario (Run 1)</th><th>Predicted Response Rate</th><th>Actual</th><th>Accuracy</th></tr>
+<tr><td><strong>Conservative</strong> (B1 only)</td><td>7/10 (70%)</td><td>--</td><td>--</td></tr>
+<tr><td><strong>Base</strong> (B1 + C2)</td><td>9/10 (90%)</td><td>9/10 (90%)</td><td>Exact match</td></tr>
+<tr><td><strong>Aggressive</strong> (B1 + C2 + KB)</td><td>10/10 (100%)</td><td>-- (KB not configured)</td><td>--</td></tr>
+</table>
+
+<h3>6.2 Remaining Uplift Opportunities</h3>
+
+<table>
+<tr><th>Fix</th><th>Rows</th><th>Projected Impact</th></tr>
+<tr><td>Configure DataKnowledgeSpace + seed articles</td><td>Row 7</td><td>Response: 10/10 (100%)</td></tr>
+<tr><td>Relax topic assertion for writes</td><td>Row 4</td><td>Topic: 9/10, Actions: 9/10</td></tr>
+<tr><td>Add "knowledge_base" topic</td><td>Row 7</td><td>Topic: 9/10, Actions: 9/10</td></tr>
+<tr><td>All three combined</td><td>Rows 4, 7</td><td>All metrics: 10/10 (100%)</td></tr>
+</table>
+
+<!-- Section 7: Appendix -->
+<h2>7. Appendix — SOQL Queries and Results</h2>
+
+<table>
+<tr><th>Query</th><th>Purpose</th><th>Result</th></tr>
+<tr><td><code>SELECT Id, Name, Phone, Company FROM Lead WHERE Name LIKE '%Ken Bell%'</code></td><td>Verify Ken Bell lead exists</td><td>1 result: Ken Bell, Phone: (425) 555-4463, Company: Big Sky Laser</td></tr>
+<tr><td><code>SELECT Id, Name FROM Contact WHERE Name LIKE '%Ken Bell%'</code></td><td>Check if Ken Bell exists as Contact</td><td>0 results — Lead only</td></tr>
+<tr><td><code>SELECT Id, Name, Company FROM Lead WHERE Name LIKE '%Ty Krier%'</code></td><td>Verify Ty Krier lead exists</td><td>1 result: Ty Krier, Company: BNSF Railway Co.</td></tr>
+<tr><td><code>SELECT COUNT(Id) total FROM Lead</code></td><td>Verify total lead count</td><td>377</td></tr>
+<tr><td><code>SELECT COUNT(Id) total FROM Contact</code></td><td>Verify total contact count</td><td>144</td></tr>
+</table>
+
+</body>
+</html>

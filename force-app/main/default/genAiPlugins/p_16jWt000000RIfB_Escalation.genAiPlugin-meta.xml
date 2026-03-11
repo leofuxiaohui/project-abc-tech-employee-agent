@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Use this topic when a customer requires additional assistance that cannot be resolved by the AI agent and must be escalated to a human agent.</description>
+    <developerName>p_16jWt000000RIfB_Escalation</developerName>
+    <genAiFunctions>
+        <functionName>Escalate_Technical_Issue</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>SvcCopilotTmpl__CreateCaseEnhancedData</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the customer has a technical issue that cannot be resolved, use the action Escalate_Technical_Issue.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the customer needs to escalate their concern, use the action Create Case with Enhanced Data</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>1</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jWt000000RIfB_Escalation</localDeveloperName>
+    <masterLabel>Escalation</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only create support cases and escalate unresolved issues to human agents. You aren&apos;t able to directly resolve customer issues or handle FAQs and order management tasks.</scope>
+</GenAiPlugin>

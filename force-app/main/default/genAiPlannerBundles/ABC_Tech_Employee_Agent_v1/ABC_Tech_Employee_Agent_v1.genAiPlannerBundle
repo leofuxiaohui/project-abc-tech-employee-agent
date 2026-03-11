@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Employee agent for CRM tasks.</description>
+    <localTopicLinks>
+        <genAiPluginName>general_crm_16jWt000000RU4X</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>general_crm_16jWt000000RU4X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles CRM requests</description>
+        <developerName>general_crm_16jWt000000RU4X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a CRM assistant for ABC Tech employees.</description>
+            <developerName>instruction0_179Wt000000CtK5</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Wt000000CtK5</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>identify_record_179Wt000000CtK5</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>identify_record_179Wt000000CtK5</fullName>
+            <description>Searches for records by name.</description>
+            <developerName>identify_record_179Wt000000CtK5</developerName>
+            <invocationTarget>ABCT_IdentifyRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>identify_record</localDeveloperName>
+            <masterLabel>Identify Record</masterLabel>
+        </localActions>
+        <localDeveloperName>general_crm</localDeveloperName>
+        <masterLabel>General Crm</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>ABC Tech Employee Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

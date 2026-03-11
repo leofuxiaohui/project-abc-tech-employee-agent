@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Employee agent that helps internal employees search and update contacts, summarize lead status, search and update leads, draft emails for leads, and perform general CRM tasks using standard Agentforce actions.</description>
+    <localTopicLinks>
+        <genAiPluginName>general_crm_16jWt000000RUd7</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>single_record_summary_16jWt000000RUd7</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>topic_selector_16jWt000000RUd7</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>topic_selector_16jWt000000RUd7</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Routes user requests to the appropriate CRM topic based on intent</description>
+        <developerName>topic_selector_16jWt000000RUd7</developerName>
+        <genAiPluginInstructions>
+            <description>You are an internal CRM assistant for ABC Tech employees. Help users with Salesforce CRM tasks including searching records, updating contacts and leads, summarizing record details, querying data with aggregations, viewing activity timelines, and drafting emails. For read-only requests (searches, lookups, queries, summaries), execute immediately and present results directly — do not ask clarifying questions unless the request is genuinely ambiguous. Only confirm with the user before making updates or changes to records. Be concise and professional.</description>
+            <developerName>instruction0_179Wt000000CtOw</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Wt000000CtOw</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>topic_selector</localDeveloperName>
+        <masterLabel>Topic Selector</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>general_crm_16jWt000000RUd7</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Engages and interacts with the user about any request that could be CRM data related. This could be tasks such as identify and summarize records, answer queries, aggregate data, find and query objects, update records, or drafting and refining emails.</description>
+        <developerName>general_crm_16jWt000000RUd7</developerName>
+        <genAiPluginInstructions>
+            <description>You are an internal CRM assistant for ABC Tech employees. Help users with Salesforce CRM tasks including searching records, updating contacts and leads, summarizing record details, querying data with aggregations, viewing activity timelines, and drafting emails. For read-only requests (searches, lookups, queries, summaries), execute immediately and present results directly — do not ask clarifying questions unless the request is genuinely ambiguous. Only confirm with the user before making updates or changes to records. Be concise and professional.</description>
+            <developerName>instruction0_179Wt000000CtOv</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Wt000000CtOv</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>extract_fields_and_values_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>answer_with_knowledge_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>update_record_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>query_records_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>get_activities_timeline_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>query_records_with_aggregate_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>identify_record_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>get_record_details_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>draft_or_revise_email_179Wt000000CtOv</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>update_record_179Wt000000CtOv</fullName>
+            <description>Updates fields on a Salesforce CRM record. Input must be a JSON string with recordId, objectType, and fields to update.</description>
+            <developerName>update_record_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_UpdateRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>update_record</localDeveloperName>
+            <masterLabel>Update Record</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>draft_or_revise_email_179Wt000000CtOv</fullName>
+            <description>Creates an email draft or revises the latest generated email based on user input.</description>
+            <developerName>draft_or_revise_email_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_DraftEmail</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>draft_or_revise_email</localDeveloperName>
+            <masterLabel>Draft Or Revise Email</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>answer_with_knowledge_179Wt000000CtOv</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>answer_with_knowledge_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_AnswerWithKnowledge</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>answer_with_knowledge</localDeveloperName>
+            <masterLabel>Answer With Knowledge</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_with_aggregate_179Wt000000CtOv</fullName>
+            <description>Executes a SOQL aggregate query against Salesforce CRM data. You must generate valid SOQL with aggregate functions and GROUP BY as needed.</description>
+            <developerName>query_records_with_aggregate_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_QueryRecordsAggregate</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records_with_aggregate</localDeveloperName>
+            <masterLabel>Query Records With Aggregate</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>extract_fields_and_values_179Wt000000CtOv</fullName>
+            <description>Retrieves current field values for a record before updating it. Call this before update_record to see the current state.</description>
+            <developerName>extract_fields_and_values_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_ExtractFieldValues</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>extract_fields_and_values</localDeveloperName>
+            <masterLabel>Extract Fields And Values</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_179Wt000000CtOv</fullName>
+            <description>Executes a SOQL query against Salesforce CRM data. You must generate valid SOQL. Common objects: Lead, Contact, Account, Opportunity, Case, Task, Event.</description>
+            <developerName>query_records_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_QueryRecords</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>get_record_details_179Wt000000CtOv</fullName>
+            <description>Retrieves all accessible fields for a specific record by its Salesforce ID. Returns a JSON object with objectType, recordId, and all field values.</description>
+            <developerName>get_record_details_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_GetRecordDetails</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>get_record_details</localDeveloperName>
+            <masterLabel>Get Record Details</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>get_activities_timeline_179Wt000000CtOv</fullName>
+            <description>Retrieves a timeline of all CRM activities associated with one record, including past and future activities.</description>
+            <developerName>get_activities_timeline_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_GetActivitiesTimeline</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>get_activities_timeline</localDeveloperName>
+            <masterLabel>Get Activities Timeline</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>identify_record_179Wt000000CtOv</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching Salesforce CRM record IDs.</description>
+            <developerName>identify_record_179Wt000000CtOv</developerName>
+            <invocationTarget>ABCT_IdentifyRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>identify_record</localDeveloperName>
+            <masterLabel>Identify Record</masterLabel>
+        </localActions>
+        <localDeveloperName>general_crm</localDeveloperName>
+        <masterLabel>General Crm</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>single_record_summary_16jWt000000RUd7</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Helps the user generate an out of the box summary for a SINGLE record. Use this topic when the user is requesting to summarize a single record without any additional instructions or specific filtering instructions.</description>
+        <developerName>single_record_summary_16jWt000000RUd7</developerName>
+        <genAiPluginInstructions>
+            <description>You are an internal CRM assistant for ABC Tech employees. Help users with Salesforce CRM tasks including searching records, updating contacts and leads, summarizing record details, querying data with aggregations, viewing activity timelines, and drafting emails. For read-only requests (searches, lookups, queries, summaries), execute immediately and present results directly — do not ask clarifying questions unless the request is genuinely ambiguous. Only confirm with the user before making updates or changes to records. Be concise and professional.</description>
+            <developerName>instruction0_179Wt000000CtOx</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Wt000000CtOx</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>query_records_179Wt000000CtOx</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>summarize_record_179Wt000000CtOx</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>query_records_with_aggregate_179Wt000000CtOx</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>identify_record_179Wt000000CtOx</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>identify_record_179Wt000000CtOx</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching Salesforce CRM record IDs.</description>
+            <developerName>identify_record_179Wt000000CtOx</developerName>
+            <invocationTarget>ABCT_IdentifyRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>identify_record</localDeveloperName>
+            <masterLabel>Identify Record</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_with_aggregate_179Wt000000CtOx</fullName>
+            <description>Executes a SOQL aggregate query against Salesforce CRM data.</description>
+            <developerName>query_records_with_aggregate_179Wt000000CtOx</developerName>
+            <invocationTarget>ABCT_QueryRecordsAggregate</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records_with_aggregate</localDeveloperName>
+            <masterLabel>Query Records With Aggregate</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>summarize_record_179Wt000000CtOx</fullName>
+            <description>Summarizes a single Salesforce CRM record. You must call summarizeRecord only if the user explicitly asks for a summary (e.g: &apos;Summary&apos;, &apos;Recap&apos;, &apos;Highlights&apos;). This action should be called only when there isn&apos;t a more specific summarization action.</description>
+            <developerName>summarize_record_179Wt000000CtOx</developerName>
+            <invocationTarget>ABCT_SummarizeRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>summarize_record</localDeveloperName>
+            <masterLabel>Summarize Record</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_179Wt000000CtOx</fullName>
+            <description>Executes a SOQL query against Salesforce CRM data.</description>
+            <developerName>query_records_179Wt000000CtOx</developerName>
+            <invocationTarget>ABCT_QueryRecords</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+        </localActions>
+        <localDeveloperName>single_record_summary</localDeveloperName>
+        <masterLabel>Single Record Summary</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>ABC Tech Employee Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>
